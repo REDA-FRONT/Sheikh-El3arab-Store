@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - ".deploy/site.zip"
+      - ".deploy/site.zip.b64"
 
 permissions:
   contents: write
@@ -25,7 +25,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f .deploy/site.zip
+          mkdir -p .deploy
+          base64 --decode .deploy/site.zip.b64 > .deploy/site.zip
           unzip -t .deploy/site.zip
           temp_dir="$(mktemp -d)"
           unzip -q .deploy/site.zip -d "$temp_dir"
