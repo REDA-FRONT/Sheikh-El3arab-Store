@@ -11,6 +11,11 @@
   function titleOf(a) { const x = a.title || {}; return x[lang()] || x.ar || x.en || a.id; }
   function render() {
     const root = document.getElementById('favorites-root'); if (!root) return;
+    const pageTitle = document.querySelector('[data-i18n="favoritesPageTitle"]');
+    const pageIntro = document.querySelector('[data-i18n="favoritesPageIntro"]');
+    if (pageTitle) pageTitle.textContent = lang() === 'ar' ? 'المفضلة' : 'Favorites';
+    if (pageIntro) pageIntro.textContent = lang() === 'ar' ? 'الحسابات التي حفظتها للرجوع إليها بسهولة.' : 'Accounts you saved to return to easily.';
+    document.title = (lang() === 'ar' ? 'المفضلة' : 'Favorites') + ' | SHEIKH EL3ARAB STORE';
     const accounts = utils.getFavorites().map(utils.getAccountById).filter(Boolean);
     if (!accounts.length) { root.innerHTML = '<div class="empty-panel"><span class="empty-mark">♡</span><h2>' + esc(t('empty')) + '</h2><a class="button button-gold" href="store.html">' + esc(t('browse')) + '</a></div>'; return; }
     root.innerHTML = '<div class="saved-grid">' + accounts.map(function (account) {

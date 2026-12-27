@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  window.SHEIKH_ACCOUNTS = [
+  window.HIMA_ACCOUNTS = [
     {
       id: 'SH-01',
       status: 'available',

@@ -1,146 +1,140 @@
 (function () {
   'use strict';
+
   const utils = window.HimaUtils;
   const copy = {
     ar: {
-      title: 'مقارنة الحسابات', intro: 'قارن المواصفات والأسعار جنبًا إلى جنب قبل التواصل.', count: 'حسابات في المقارنة', empty: 'لم تضف حسابات للمقارنة بعد.', browse: 'تصفح الحسابات', onlyDiff: 'إظهار الاختلافات فقط', share: 'مشاركة رابط المقارنة', copied: 'تم نسخ رابط المقارنة.', removed: 'تم حذف الحساب من المقارنة.', addCart: 'أضف للسلة', details: 'التفاصيل', remove: 'إزالة', clear: 'مسح المقارنة', max: 'يمكن مقارنة 3 حسابات كحد أقصى.', name: 'الحساب', priceEGP: 'السعر بالجنيه', priceUSD: 'السعر بالدولار', level: 'اللفل', mythic: 'الميثك', collection: 'المجموعات', lab: 'المختبر', per100EGP: 'السعر لكل 100 ميثك (جنيه)', per100USD: 'السعر لكل 100 ميثك (دولار)', notListed: 'غير مذكور', available: 'متاح', reserved: 'محجوز', sold: 'مباع', linking: 'طريقة الربط', status: 'الحالة', added: 'تمت إضافة الحساب للسلة.', exists: 'الحساب موجود بالفعل في السلة.'
+      title: 'مقارنة الحسابات', intro: 'راجع المواصفات والأسعار جنبًا إلى جنب.', count: 'من 3 حسابات',
+      emptyTitle: 'لم تضف حسابات للمقارنة بعد', emptyText: 'أضف الحسابات التي تريد مقارنتها من المتجر أو صفحة الحساب.', browse: 'تصفح الحسابات',
+      remove: 'إزالة', view: 'تفاصيل الحساب', addCart: 'أضف للسلة', status: 'الحالة', priceEGP: 'السعر بالجنيه', priceUSD: 'السعر بالدولار',
+      level: 'اللفل', mythics: 'الميثك', collection: 'المجموعات', lab: 'المختبر', link: 'الربط', description: 'الوصف', unavailable: 'غير متاح',
+      available: 'متاح', reserved: 'محجوز', sold: 'مباع', added: 'تمت الإضافة للسلة', exists: 'الحساب موجود بالفعل في السلة',
+      limit: 'يمكن مقارنة 3 حسابات كحد أقصى.',
+      specs: 'مقارنة المواصفات',
+      levelMissing: 'غير مذكور',
+      cartError: 'تعذر إضافة الحساب إلى السلة.'
     },
     en: {
-      title: 'Compare accounts', intro: 'Compare specifications and prices side by side before contacting the store.', count: 'accounts in comparison', empty: 'You have not added any accounts to comparison yet.', browse: 'Browse accounts', onlyDiff: 'Show differences only', share: 'Share comparison link', copied: 'Comparison link copied.', removed: 'Account removed from comparison.', addCart: 'Add to cart', details: 'Details', remove: 'Remove', clear: 'Clear comparison', max: 'You can compare up to 3 accounts.', name: 'Account', priceEGP: 'Price in EGP', priceUSD: 'Price in USD', level: 'Level', mythic: 'Mythics', collection: 'Collection', lab: 'Lab', per100EGP: 'Price per 100 Mythics (EGP)', per100USD: 'Price per 100 Mythics (USD)', notListed: 'Not listed', available: 'Available', reserved: 'Reserved', sold: 'Sold', linking: 'Linking method', status: 'Status', added: 'Account added to cart.', exists: 'Account is already in the cart.'
+      title: 'Compare accounts', intro: 'Review account details and prices side by side.', count: 'of 3 accounts',
+      emptyTitle: 'No accounts selected for comparison', emptyText: 'Add accounts to compare from the store or an account page.', browse: 'Browse accounts',
+      remove: 'Remove', view: 'Account details', addCart: 'Add to cart', status: 'Status', priceEGP: 'Price in EGP', priceUSD: 'Price in USD',
+      level: 'Level', mythics: 'Mythics', collection: 'Collection', lab: 'Lab', link: 'Linked to', description: 'Description', unavailable: 'Not listed',
+      available: 'Available', reserved: 'Reserved', sold: 'Sold', added: 'Added to cart', exists: 'This account is already in your cart',
+      limit: 'You can compare up to 3 accounts.',
+      specs: 'Specifications comparison',
+      levelMissing: 'Not listed',
+      cartError: 'Could not add this account to the cart.'
     }
   };
-  const fields = [
-    { key: 'priceEGP', label: 'priceEGP', source: 'price', currency: 'EGP', lower: true },
-    { key: 'priceUSD', label: 'priceUSD', source: 'price', currency: 'USD', lower: true },
-    { key: 'level', label: 'level', source: 'level' },
-    { key: 'mythicCount', label: 'mythic', source: 'mythicCount' },
-    { key: 'collection', label: 'collection', source: 'collection' },
-    { key: 'labCount', label: 'lab', source: 'labCount' },
-    { key: 'per100EGP', label: 'per100EGP', source: 'per100', currency: 'EGP', lower: true },
-    { key: 'per100USD', label: 'per100USD', source: 'per100', currency: 'USD', lower: true },
-    { key: 'status', label: 'status', source: 'status', text: true },
-    { key: 'link', label: 'linking', source: 'link', text: true }
-  ];
+
   function lang() { return utils.getLanguage(); }
   function t(key) { return copy[lang()][key] || copy.ar[key] || key; }
   function esc(value) { return utils.escapeHTML(value); }
-  function selected() { return utils.getCompare().map(utils.getAccountById).filter(Boolean); }
-  function valueFor(account, field) {
-    if (field.source === 'price') return utils.getAccountPrice(account, field.currency);
-    if (field.source === 'per100') {
-      const price = utils.getAccountPrice(account, field.currency);
-      return utils.validNumber(account.mythicCount) && Number(account.mythicCount) > 0 && price !== null
-        ? Math.round(price / Number(account.mythicCount) * 100) : null;
-    }
-    if (field.source === 'status') return account.status || null;
-    if (field.source === 'link') {
-      if (account.link === null || account.link === undefined || account.link === '') return null;
-      if (typeof account.link === 'object') return account.link[lang()] || account.link.ar || account.link.en || null;
-      return String(account.link);
-    }
-    return utils.validNumber(account[field.source]) ? Number(account[field.source]) : null;
+  function statusText(status) { return status === 'reserved' ? t('reserved') : status === 'sold' ? t('sold') : t('available'); }
+
+  function metricValue(value) {
+    return value === null || value === undefined || value === '' ? '' : String(value);
   }
-  function displayValue(account, field) {
-    const value = valueFor(account, field);
-    if (value === null) return t('notListed');
-    if (field.source === 'status') return t(value) || t('notListed');
-    if (field.text) return String(value);
-    if (field.currency) return utils.formatMoney(value, field.currency, lang());
-    return new Intl.NumberFormat(lang() === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: 1 }).format(value);
-  }
-  function differs(accounts, field) {
-    if (accounts.length < 2) return false;
-    const values = accounts.map(function (account) { return valueFor(account, field); });
-    return values.some(function (value) { return value !== values[0]; });
-  }
-  function bestValues(accounts, field) {
-    if (field.text) return accounts.map(function () { return false; });
-    const values = accounts.map(function (account) { return valueFor(account, field); }).filter(function (value) { return value !== null; });
-    if (!values.length) return [];
-    const best = field.lower ? Math.min.apply(null, values) : Math.max.apply(null, values);
-    return accounts.map(function (account) { return valueFor(account, field) === best; });
-  }
-  function titleOf(account) {
-    const title = account.title || {};
-    return title[lang()] || title.ar || title.en || account.id;
-  }
-  function writeShareUrl() {
-    const ids = utils.getCompare();
-    const url = new URL(window.location.href);
-    if (ids.length) url.searchParams.set('ids', ids.join(','));
-    else url.searchParams.delete('ids');
-    return url.href;
-  }
-  function loadSharedIds() {
-    const params = new URLSearchParams(window.location.search);
-    const ids = params.get('ids');
-    if (ids === null) return;
-    const valid = ids.split(',').filter(function (id, index, all) {
-      return all.indexOf(id) === index && !!utils.getAccountById(id);
-    }).slice(0, 3);
-    utils.storageSet(window.SHEIKH_CONFIG.STORAGE_KEYS.compare, valid);
-  }
-  function share() {
-    const url = writeShareUrl();
-    const fallback = function () {
-      const input = document.createElement('textarea'); input.value = url; input.setAttribute('readonly', '');
-      input.style.position = 'fixed'; input.style.opacity = '0'; document.body.appendChild(input); input.select();
-      const ok = document.execCommand('copy'); input.remove(); return ok;
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { toast(t('copied')); }).catch(function () { if (fallback()) toast(t('copied')); });
-    } else if (fallback()) toast(t('copied'));
-  }
+
   function render() {
     const root = document.getElementById('compare-root');
     if (!root) return;
-    const accounts = selected();
-    const onlyDiff = document.getElementById('compare-only-diff');
-    const diffOnly = !!(onlyDiff && onlyDiff.checked);
-    const rows = fields.filter(function (field) { return !diffOnly || differs(accounts, field); });
+    const accounts = utils.getCompare().map(utils.getAccountById).filter(Boolean).slice(0, 3);
+    const count = document.getElementById('compare-count');
+    if (count) count.textContent = String(accounts.length);
+    const title = document.querySelector('[data-page-title]');
+    const intro = document.querySelector('[data-page-intro]');
+    const countLabel = document.querySelector('[data-compare-count-label]');
+    if (title) title.textContent = t('title');
+    if (intro) intro.textContent = t('intro');
+    if (countLabel) countLabel.textContent = t('count');
+    document.title = t('title') + ' | SHEIKH EL3ARAB STORE';
+    const metaDescription = document.querySelector('meta[name="description"]');
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (metaDescription) metaDescription.setAttribute('content', t('intro'));
+    if (ogTitle) ogTitle.setAttribute('content', t('title') + ' | SHEIKH EL3ARAB STORE');
+    if (ogDescription) ogDescription.setAttribute('content', t('intro'));
+
     if (!accounts.length) {
-      root.innerHTML = '<div class="empty-panel"><span class="empty-mark">⇄</span><h2>' + esc(t('empty')) + '</h2><a class="button button-gold" href="store.html">' + esc(t('browse')) + '</a></div>';
+      root.innerHTML = '<div class="empty-state commerce-empty"><span class="empty-state-icon"><i data-lucide="scale" aria-hidden="true"></i></span><h2>' + esc(t('emptyTitle')) + '</h2><p>' + esc(t('emptyText')) + '</p><a class="button button-primary" href="store.html">' + esc(t('browse')) + '</a></div>';
+      if (window.HimaLayout) window.HimaLayout.icons(root);
       return;
     }
-    const header = '<div class="compare-account-heads" style="--compare-count:' + accounts.length + '">' + accounts.map(function (account) {
-      return '<article class="compare-account-head"><span class="account-id">' + esc(account.id) + '</span><h2>' + esc(titleOf(account)) + '</h2><div class="compare-head-actions"><a class="button button-outline button-small" href="account.html?id=' + encodeURIComponent(account.id) + '">' + esc(t('details')) + '</a><button class="button button-danger-soft button-small" type="button" data-remove-compare="' + esc(account.id) + '">' + esc(t('remove')) + '</button></div></article>';
-    }).join('') + '</div>';
-    const table = rows.map(function (field) {
-      const best = bestValues(accounts, field);
-      const cells = accounts.map(function (account, index) {
-        const value = displayValue(account, field);
-        return '<div class="compare-value' + (best[index] && value !== t('notListed') ? ' is-best' : '') + '">' + esc(value) + '</div>';
-      }).join('');
-      return '<section class="compare-row" style="--compare-count:' + accounts.length + '"><h3>' + esc(t(field.label)) + '</h3><div class="compare-values">' + cells + '</div></section>';
-    }).join('');
-    root.innerHTML = '<div class="compare-toolbar"><strong>' + esc(accounts.length + ' ' + t('count')) + '</strong><label class="compare-diff-toggle"><input id="compare-only-diff" type="checkbox"' + (diffOnly ? ' checked' : '') + '><span>' + esc(t('onlyDiff')) + '</span></label></div>' + header + '<div class="compare-matrix">' + (table || '<p class="form-hint">' + esc(t('onlyDiff')) + '</p>') + '</div>' +
-      '<div class="compare-footer-actions"><button class="button button-gold" type="button" id="compare-share"><i data-lucide="share-2"></i><span>' + esc(t('share')) + '</span></button><button class="button button-danger-soft" type="button" id="compare-clear">' + esc(t('clear')) + '</button></div>';
-    const toggle = document.getElementById('compare-only-diff');
-    if (toggle) toggle.addEventListener('change', render);
-    const shareButton = document.getElementById('compare-share');
-    if (shareButton) shareButton.addEventListener('click', share);
-    const clearButton = document.getElementById('compare-clear');
-    if (clearButton) clearButton.addEventListener('click', function () { utils.storageSet(window.SHEIKH_CONFIG.STORAGE_KEYS.compare, []); history.replaceState({}, '', window.location.pathname); refreshCounts(); render(); });
+
+    const fields = [
+      { key: 'status', label: t('status'), get: function (a) { return statusText(a.status); } },
+      { key: 'egp', label: t('priceEGP'), get: function (a) { return utils.formatPrice(a, 'EGP', lang()); } },
+      { key: 'usd', label: t('priceUSD'), get: function (a) { return utils.formatPrice(a, 'USD', lang()); } },
+      { key: 'level', label: t('level'), get: function (a) { return metricValue(a.level); } },
+      { key: 'mythics', label: t('mythics'), get: function (a) { return metricValue(a.mythicCount); } },
+      { key: 'collection', label: t('collection'), get: function (a) { return metricValue(a.collection); } },
+      { key: 'lab', label: t('lab'), get: function (a) { return metricValue(a.labCount); } },
+      { key: 'link', label: t('link'), get: function (a) { return metricValue(a.link && (a.link[lang()] || a.link.ar || a.link.en)); } }
+    ];
+
+    root.innerHTML = '<div class="compare-toolbar"><h2>' + esc(t('specs')) + '</h2><span class="compare-limit-note">' + accounts.length + ' / 3</span></div>' +
+      '<div class="compare-grid">' + accounts.map(function (account) {
+        const titleText = account.title && (account.title[lang()] || account.title.ar || account.title.en) || account.id;
+        const desc = account.description && (account.description[lang()] || account.description.ar || account.description.en) || '';
+        const rows = fields.map(function (field) {
+          const value = field.get(account);
+          if (value === null || value === undefined || value === '') return '';
+          return '<div class="compare-spec-row"><span>' + esc(field.label) + '</span><strong>' + esc(value) + '</strong></div>';
+        }).filter(Boolean).join('');
+        const featureRows = desc ? '<div class="compare-description"><span>' + esc(t('description')) + '</span><p>' + esc(desc) + '</p></div>' : '';
+        const available = account.status === 'available';
+        return '<article class="compare-card" data-compare-card="' + esc(account.id) + '">' +
+          '<div class="compare-card-head"><span class="account-code">' + esc(account.id) + '</span><button class="icon-only compare-remove" type="button" data-compare-remove="' + esc(account.id) + '" aria-label="' + esc(t('remove')) + '"><i data-lucide="x" aria-hidden="true"></i></button></div>' +
+          '<h3>' + esc(titleText) + '</h3>' +
+          '<div class="compare-specs">' + rows + '</div>' + featureRows +
+          '<div class="compare-card-actions"><a class="button button-outline button-small" href="account.html?id=' + encodeURIComponent(account.id) + '">' + esc(t('view')) + '</a>' +
+          '<button class="button button-primary button-small" type="button" data-compare-cart="' + esc(account.id) + '"' + (available ? '' : ' disabled') + '>' + esc(t('addCart')) + '</button></div>' +
+          '</article>';
+      }).join('') + '</div>';
     if (window.HimaLayout) window.HimaLayout.icons(root);
   }
-  function refreshCounts() { if (window.HimaLayout) window.HimaLayout.refreshCounts(); }
+
   function toast(message) {
-    let node = document.getElementById('part3-toast');
-    if (!node) { node = document.createElement('div'); node.id = 'part3-toast'; node.className = 'store-toast'; document.body.appendChild(node); }
-    node.textContent = message; node.classList.add('is-visible'); window.clearTimeout(node._timer); node._timer = window.setTimeout(function () { node.classList.remove('is-visible'); }, 2300);
+    let node = document.getElementById('commerce-toast');
+    if (!node) {
+      node = document.createElement('div');
+      node.id = 'commerce-toast';
+      node.className = 'toast-message';
+      node.setAttribute('role', 'status');
+      document.body.appendChild(node);
+    }
+    node.textContent = message;
+    node.hidden = false;
+    window.clearTimeout(toast.timer);
+    toast.timer = window.setTimeout(function () { node.hidden = true; }, 2400);
   }
+
   function bind() {
     const root = document.getElementById('compare-root');
-    if (!root) return;
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
     root.addEventListener('click', function (event) {
-      const remove = event.target.closest('[data-remove-compare]');
-      if (!remove) return;
-      utils.removeFromCompare(remove.getAttribute('data-remove-compare'));
-      history.replaceState({}, '', writeShareUrl()); refreshCounts(); render(); toast(t('removed'));
+      const remove = event.target.closest('[data-compare-remove]');
+      const addCart = event.target.closest('[data-compare-cart]');
+      if (remove) {
+        utils.removeFromCompare(remove.getAttribute('data-compare-remove'));
+        render();
+        if (window.HimaLayout) window.HimaLayout.refreshCounts();
+      }
+      if (addCart) {
+        const id = addCart.getAttribute('data-compare-cart');
+        const existed = utils.getCart().includes(id);
+        const success = utils.addToCart(id);
+        toast(!success ? t('cartError') : existed ? t('exists') : t('added'));
+        if (window.HimaLayout) window.HimaLayout.refreshCounts();
+      }
     });
   }
-  function init() { if (!document.getElementById('compare-root')) return; loadSharedIds(); bind(); render(); refreshCounts(); }
-  function refresh() { if (!document.getElementById('compare-root')) return; render(); refreshCounts(); }
+
+  function init() { bind(); render(); }
+  function refresh() { render(); }
   window.HimaCompare = Object.freeze({ init: init, refresh: refresh });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
 })();

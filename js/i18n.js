@@ -3,117 +3,170 @@
 
   const messages = {
     ar: {
-      home: 'الرئيسية', store: 'المتجر', request: 'اطلب حسابك', sell: 'اعرض حسابك', faq: 'الأسئلة الشائعة',
+      skip: 'تخطّي إلى المحتوى',
+      pageTitle: 'SHEIKH EL3ARAB STORE | شيخ العرب ستور — حسابات PUBG MOBILE',
+      pageDescription: 'شيخ العرب ستور لعرض حسابات PUBG MOBILE. تصفح الحسابات المتاحة، راجع المواصفات وشاهد الفيديو ثم تواصل معنا عبر واتساب أو تليجرام.',
+      heroTrust: 'شاهد فيديو الحساب قبل التواصل',
+      jumpToCategories: 'انتقل إلى فئات الحسابات',
+      home: 'الرئيسية', store: 'المتجر', request: 'اطلب حسابًا', sell: 'بيع حسابك',
       compare: 'المقارنة', favorites: 'المفضلة', cart: 'السلة', language: 'English',
-      compareTitle: 'مقارنة الحسابات', compareIntro: 'قارن المواصفات والأسعار جنبًا إلى جنب قبل التواصل.', favoritesTitle: 'المفضلة', favoritesIntro: 'الحسابات التي احتفظت بها للرجوع إليها.', cartTitle: 'سلة الحسابات', cartIntro: 'راجع اختياراتك والأسعار قبل إرسال الطلب.',
-      heroEyebrow: 'SHEIKH EL3ARAB STORE', heroTitle: 'اختار حسابك القادم بثقة ووضوح',
-      heroText: 'تصفح حسابات ببجي موبايل، راجع المواصفات، وشاهد تفاصيل كل حساب قبل التواصل معنا.',
-      browseAccounts: 'تصفح الحسابات', requestSpecs: 'اطلب حساب بمواصفاتك', heroTagline: 'الثقة ميزانا',
-      categoriesEyebrow: 'اختياراتك', categoriesTitle: 'اختار الفئة المناسبة',
-      storeCategoriesEyebrow: 'تصفح أسرع', storeCategoriesTitle: 'اختار فئة الحساب', storeCategoriesHint: 'التصنيف بيتحدد تلقائيًا حسب السعر بالجنيه المصري.',
-      categoryAll: 'كل الحسابات', categoryAllRange: 'اعرض كل الحسابات بدون تصفية',
-      homeFaqEyebrow: 'معلومات سريعة', homeFaqTitle: 'إجابات قبل ما تختار', homeFaqText: 'راجع أهم المعلومات عن عرض الحسابات ومشاهدة التفاصيل والتواصل مع المتجر.', homeFaqLink: 'عرض كل الأسئلة',
-      economy: 'اقتصادي', economyRange: 'أقل من 20,000 جنيه', advanced: 'متقدم', advancedRange: 'من 20,000 إلى 65,000 جنيه',
-      legendary: 'أسطوري', legendaryRange: 'أكثر من 65,000 جنيه', accountCount: 'حسابات',
-      latestEyebrow: 'المتاح حاليًا', latestTitle: 'الحسابات المعروضة', viewAll: 'عرض كل الحسابات',
-      available: 'متاح', reserved: 'محجوز', sold: 'مباع', level: 'لفل', mythics: 'ميثك', collection: 'مجموعات', lab: 'مختبر',
-      details: 'التفاصيل', watchVideo: 'شاهد الفيديو', priceLabel: 'السعر', priceUnavailable: 'السعر غير مذكور',
-      recommenderEyebrow: 'مساعد الاختيار', recommenderTitle: 'رشّحلي حساب', recommenderText: 'حدد ميزانيتك وأهم مواصفة بالنسبة لك، وسنختار الأنسب من الحسابات المعروضة.',
-      budget: 'ميزانيتك', budgetPlaceholder: 'اكتب الحد الأقصى', priority: 'أهم حاجة عندك',
-      priorityMythics: 'عدد الميثك', priorityLab: 'المختبر', priorityLevel: 'اللفل', recommend: 'رشّحلي حساب',
-      recommendationEmpty: 'اكتب ميزانيتك واضغط على زر الترشيح.', recommendationNoMatch: 'لا يوجد حساب ضمن الميزانية المدخلة حاليًا.',
-      recommendationResult: 'الترشيح المناسب', recommendationReasonMythics: 'تم اختياره لأنه الأعلى في عدد الميثك ضمن ميزانيتك.',
-      recommendationReasonLab: 'تم اختياره لأنه الأعلى في عدد المختبر ضمن ميزانيتك.',
-      recommendationReasonLevel: 'تم اختياره لأنه الأعلى في اللفل ضمن ميزانيتك.',
-      recommendationPrice: 'السعر', recommendationView: 'عرض التفاصيل',
-      howEyebrow: 'خطوات واضحة', howTitle: 'إزاي تشتري؟',
-      stepChooseTitle: 'اختار الحساب', stepChooseText: 'راجع السعر والمواصفات واختار الحساب المناسب.',
-      stepVideoTitle: 'شاهد الفيديو', stepVideoText: 'افتح فيديو الحساب وشوف التفاصيل المعروضة.',
-      stepContactTitle: 'ابعت طلبك', stepContactText: 'تواصل معنا على واتساب أو تليجرام بكود الحساب.',
-      stepFollowTitle: 'تابع مع المتجر', stepFollowText: 'استكمل تفاصيل التواصل والاتفاق مباشرة مع المتجر.',
+      heroEyebrow: 'وجهتك لحسابات PUBG MOBILE',
+      heroTitle: 'حسابك القادم يبدأ من هنا',
+      heroText: 'تصفّح الحسابات المتاحة، اطّلع على المواصفات وشاهد فيديو كل حساب قبل التواصل معنا.',
+      browseAccounts: 'تصفّح الحسابات', customRequest: 'اطلب حساب بمواصفاتك',
+      categoriesEyebrow: 'اختار الفئة المناسبة', categoriesTitle: 'حسابات حسب الميزانية',
+      categoryEconomy: 'اقتصادي', categoryMedium: 'متقدم', categoryVIP: 'أسطوري',
+      categoryAll: 'كل الحسابات', categoryAllDesc: 'اعرض كل الحسابات المتاحة',
+      favoritesPageTitle: 'المفضلة', favoritesPageIntro: 'الحسابات التي حفظتها للرجوع إليها بسهولة.',
+      finderEyebrow: 'مساعد الاختيار', finderTitle: 'مش عارف تختار؟ خلّي الموقع يرشحلك', finderText: 'اكتب ميزانيتك وحدد أهم مواصفة بالنسبة لك، وهيظهر لك الحساب الأنسب من الحسابات المتاحة فعلًا.', finderBudget: 'الحد الأقصى لميزانيتك', finderBudgetPlaceholder: 'اكتب المبلغ', finderPriority: 'أهم مواصفة عندك', finderSubmit: 'رشحلي حساب',
+      categoryEconomyDesc: 'أقل من 20,000 جنيه', categoryMediumDesc: 'من 20,000 إلى 65,000 جنيه',
+      categoryVIPDesc: 'أكثر من 65,000 جنيه',
+      accountsEyebrow: 'الحسابات المتاحة', accountsTitle: 'اختار حسابك',
+      allAccounts: 'عرض كل الحسابات', available: 'متاح', reserved: 'محجوز', sold: 'مباع',
+      level: 'اللفل', mythic: 'ميثك', collection: 'المجموعات', lab: 'المختبر',
+      viewDetails: 'عرض التفاصيل', watchVideo: 'شاهد الفيديو',
+      stepsEyebrow: 'خطوات بسيطة وواضحة', stepsTitle: 'إزاي تشتري؟',
+      step1Title: 'اختار الحساب', step1Text: 'تصفّح الحسابات وشوف المواصفات والسعر.',
+      step2Title: 'شاهد الفيديو', step2Text: 'افتح فيديو الحساب وراجع التفاصيل الظاهرة فيه.',
+      step3Title: 'ابعت طلبك', step3Text: 'تواصل معنا على واتساب أو تليجرام بكود الحساب.',
+      step4Title: 'استلم', step4Text: 'استكمل تفاصيل التواصل والاستلام مباشرةً مع المتجر.',
       sellEyebrow: 'لديك حساب؟', sellTitle: 'عايز تعرض حسابك للبيع؟',
-      sellText: 'أرسل تفاصيل الحساب الأساسية، وسيتواصل معك المتجر لمراجعة المعلومات.', sellCta: 'اعرض حسابك',
-      contact: 'تواصل معنا', quickLinks: 'روابط سريعة', whatsapp: 'واتساب', telegram: 'تليجرام',
-      noAccounts: 'لا توجد حسابات لعرضها حاليًا.',
-      selectPriority: 'اختر المواصفة الأهم لك',
-      currencyEGP: 'جنيه', currencyUSD: 'دولار',
-      pageTitle: 'شيخ العرب ستور | حسابات ببجي موبايل',
-      pageDescription: 'تصفح حسابات شيخ العرب ستور ببجي موبايل، راجع المواصفات والأسعار وتواصل مع المتجر.',
-      recommendationInvalidBudget: 'اكتب ميزانية رقمية أكبر من صفر.',
-      faqPageEyebrow: 'معلومات مهمة', faqPageTitle: 'الأسئلة الشائعة', faqPageIntro: 'إجابات واضحة عن تصفح الحسابات والفيديو والتواصل.',
-      faqQ1: 'هل يمكن الشراء والدفع من داخل الموقع؟', faqA1: 'لا. الموقع مخصص لعرض الحسابات والمواصفات والتواصل فقط، ولا تتم أي معاملة مالية من خلاله.',
-      faqQ2: 'كيف أعرف تفاصيل الحساب؟', faqA2: 'افتح صفحة الحساب لمراجعة المعلومات المتاحة، ثم استخدم رابط الفيديو المرفق إن كان متوفرًا.',
-      faqQ3: 'هل الأسعار بالجنيه والدولار ثابتة؟', faqA3: 'الأسعار المكتوبة في بيانات الحساب تعرض كما هي. إذا كان سعر إحدى العملتين غير مدخل، يحسب الموقع القيمة المقابلة باستخدام سعر الصرف اليدوي في الإعدادات.',
-      faqQ4: 'ماذا تعني حالة متاح أو محجوز أو مباع؟', faqA4: 'تعكس الحالة المسجلة للحساب في بيانات الموقع، وقد تتغير؛ تواصل مع المتجر للتأكد من الحالة الحالية قبل اتخاذ قرار.',
-      faqQ5: 'ماذا لو كانت طريقة الربط أو إحدى المواصفات غير مذكورة؟', faqA5: 'لا يتم افتراض معلومات غير موجودة. تظهر المواصفات المتاحة فقط، وتظل المعلومة غير المسجلة غير معروضة أو موضحة بأنها غير مذكورة في صفحات المقارنة عند الحاجة.',
-      faqQ6: 'كيف أتواصل مع المتجر؟', faqA6: 'استخدم أزرار واتساب أو تليجرام الموجودة في الموقع. اسم تليجرام للتواصل هو @PD_ARB.',
-      faqQ7: 'هل يمكن طلب حساب بمواصفات محددة؟', faqA7: 'نعم، افتح صفحة طلب حساب بمواصفاتك واكتب الميزانية وأهم المواصفات، ثم أرسل الرسالة عبر واتساب أو تليجرام.',
-      faqQ8: 'هل شيخ العرب ستور تابع إلى PUBG MOBILE أو Krafton؟', faqA8: 'لا. شيخ العرب ستور متجر مستقل وغير تابع إلى Krafton أو PUBG MOBILE. بيع حسابات اللعبة قد يخالف شروط اللعبة وقد يعرض الحساب للحظر أو إجراءات أخرى.',
-      faqQ9: 'هل بيع حسابات اللعبة مسموح؟', faqA9: 'بيع الحسابات قد يخالف شروط الخدمة الخاصة باللعبة وقد يعرّض الحساب للحظر أو إجراءات أخرى. راجع شروط اللعبة الرسمية قبل اتخاذ أي قرار.',
-      notFoundEyebrow: 'الرابط غير متاح', notFoundTitle: 'الصفحة غير موجودة', notFoundText: 'قد يكون الرابط غير صحيح أو أن الصفحة لم تعد متاحة. يمكنك العودة للرئيسية أو تصفح الحسابات.',
-      notFoundHome: 'العودة للرئيسية', notFoundStore: 'تصفح الحسابات',
-      footerIndependent: 'شيخ العرب ستور متجر مستقل وغير تابع إلى Krafton أو PUBG MOBILE.',
-      footerDisclaimer: 'بيع حسابات اللعبة قد يخالف شروط اللعبة وقد يعرض الحساب للحظر أو إجراءات أخرى.',
-      legalHeading: 'تنويه مهم',
+      sellText: 'ابعت مواصفات حسابك ووسيلة التواصل المناسبة، وفريق المتجر يراجع التفاصيل معك.',
+      sellCTA: 'اعرض حسابك للبيع',
+      faqEyebrow: 'معلومات سريعة', faqTitle: 'أسئلة شائعة',
+      faq1Q: 'إزاي أشوف تفاصيل الحساب؟',
+      faq1A: 'افتح صفحة الحساب وشاهد الفيديو المرتبط به، ثم تواصل معنا لأي استفسار.',
+      faq2Q: 'إزاي أتواصل مع المتجر؟',
+      faq2A: 'التواصل متاح عبر واتساب أو تليجرام من أزرار الموقع.',
+      faq3Q: 'هل الشراء بيتم من خلال الموقع؟',
+      faq3A: 'الموقع لعرض الحسابات والتواصل فقط، ولا يحتوي على دفع إلكتروني.',
+      contactUs: 'تواصل معنا', quickLinks: 'روابط سريعة',
+      footerText: 'عرض حسابات ببجي موبايل والتواصل للاستفسار.',
+      whatsapp: 'واتساب', telegram: 'تليجرام',
+      priceUnavailable: 'السعر غير متاح',
+      categoryLabel: 'الفئة',
+      menuOpen: 'فتح القائمة', menuClose: 'إغلاق القائمة',
+      currencyLabel: 'العملة', languageLabel: 'اللغة',
+      accountCode: 'كود الحساب',
+      noLevel: 'غير مذكور',
+      'faqNav': 'الأسئلة الشائعة',
+      'reviews': 'آراء العملاء',
+      'footerIndependent': 'شيخ العرب ستور متجر مستقل وغير تابع لشركة Krafton أو PUBG MOBILE.',
+      'footerDisclaimer': 'بيع وشراء الحسابات مخالف لشروط استخدام PUBG MOBILE وقد يعرّض الحساب للحظر.',
+      'faqPageEyebrow': 'معلومات قبل التواصل',
+      'faqPageTitle': 'الأسئلة الشائعة',
+      'faqPageIntro': 'إجابات واضحة عن التصفح والفيديو والتواصل وطريقة عرض الحسابات.',
+      'faqBrowseQ': 'إزاي أتصفح الحسابات؟',
+      'faqBrowseA': 'افتح صفحة المتجر واستخدم البحث والفلاتر حسب السعر أو الفئة أو المواصفات. افتح أي حساب لمراجعة تفاصيله وسعره.',
+      'faqVideoQ': 'إزاي أشاهد فيديو الحساب؟',
+      'faqVideoA': 'من صفحة الحساب اضغط على زر مشاهدة الفيديو. فيديوهات تليجرام تفتح في تبويب جديد، وروابط YouTube أو MP4 تظهر داخل صفحة الحساب عند إضافتها.',
+      'faqContactQ': 'إزاي أتواصل مع شيخ العرب ستور؟',
+      'faqContactA': 'التواصل والاستفسار متاحان عبر واتساب أو تليجرام باستخدام بيانات الاتصال الموجودة في الموقع.',
+      'faqPaymentQ': 'هل يوجد دفع أو إدخال بيانات بطاقة على الموقع؟',
+      'faqPaymentA': 'لا. الموقع مخصص لعرض الحسابات والتواصل فقط، ولا يحتوي على دفع إلكتروني أو نماذج لبيانات البطاقات أو أرقام المحافظ.',
+      'faqStatusQ': 'ماذا تعني حالة الحساب؟',
+      'faqStatusA': 'متاح تعني أن الحساب معروض للاستفسار، ومحجوز أو مباع تعني أن الحالة المسجلة للحساب تغيرت. تواصل معنا لتأكيد الحالة الحالية قبل أي اتفاق.',
+      'faqCustomQ': 'هل أستطيع طلب حساب بمواصفات معينة؟',
+      'faqCustomA': 'نعم. افتح صفحة طلب حساب بمواصفاتك وأرسل الميزانية واللفل والمواصفات المطلوبة والملاحظات.',
+      'faqSellQ': 'هل أستطيع عرض حسابي للبيع؟',
+      'faqSellA': 'نعم. استخدم نموذج عرض حساب للبيع وأرسل المعلومات المتاحة فقط. لا ترسل أي كلمة مرور أو بيانات سرية.',
+      'faqRulesQ': 'هل المتجر تابع لشركة PUBG MOBILE؟',
+      'faqRulesA': 'لا. شيخ العرب ستور متجر مستقل وغير تابع لشركة Krafton أو PUBG MOBILE. بيع وشراء الحسابات مخالف لشروط استخدام اللعبة وقد يعرّض الحساب للحظر.',
+      'notFoundEyebrow': '404 · الصفحة غير موجودة',
+      'notFoundTitle': 'الصفحة دي مش موجودة',
+      'notFoundText': 'الرابط قد يكون غير صحيح أو أن الصفحة تم نقلها. ارجع للرئيسية أو تصفح الحسابات المتاحة.',
+      'backHome': 'العودة للرئيسية',
+      'browseAccounts404': 'تصفح الحسابات',
+      'reviewPageEyebrow': 'آراء العملاء',
+      'reviewPageTitle': 'آراء العملاء',
+      'reviewPageIntro': 'تجارب العملاء المنشورة حول المتجر.',
+      'noReviews': 'لا توجد آراء منشورة حاليًا.',
     },
     en: {
-      home: 'Home', store: 'Store', request: 'Request an account', sell: 'Sell your account', faq: 'FAQ',
+      skip: 'Skip to content',
+      pageTitle: 'SHEIKH EL3ARAB STORE | PUBG MOBILE Accounts',
+      pageDescription: 'SHEIKH EL3ARAB STORE lists PUBG MOBILE accounts. Browse available accounts, review specifications, watch each video, and contact us through WhatsApp or Telegram.',
+      heroTrust: 'Watch the account video before contacting us',
+      jumpToCategories: 'Jump to account categories',
+      home: 'Home', store: 'Store', request: 'Request an account', sell: 'Sell your account',
       compare: 'Compare', favorites: 'Favorites', cart: 'Cart', language: 'العربية',
-      compareTitle: 'Compare accounts', compareIntro: 'Compare specifications and prices side by side before contacting the store.', favoritesTitle: 'Favorites', favoritesIntro: 'Accounts you saved to come back to later.', cartTitle: 'Account cart', cartIntro: 'Review your selections and prices before sending your request.',
-      heroEyebrow: 'SHEIKH EL3ARAB STORE', heroTitle: 'Choose your next account with clarity',
-      heroText: 'Browse PUBG MOBILE accounts, review specifications, and watch each account video before contacting us.',
-      browseAccounts: 'Browse accounts', requestSpecs: 'Request your specifications', heroTagline: 'Trust is our measure',
-      categoriesEyebrow: 'Your choices', categoriesTitle: 'Choose your category',
-      storeCategoriesEyebrow: 'Browse faster', storeCategoriesTitle: 'Choose an account category', storeCategoriesHint: 'Categories are calculated automatically from the EGP price.',
-      categoryAll: 'All accounts', categoryAllRange: 'Show every listed account',
-      homeFaqEyebrow: 'Quick information', homeFaqTitle: 'Good to know before choosing', homeFaqText: 'Review key information about account listings, details, and contacting the store.', homeFaqLink: 'View all questions',
-      economy: 'Economy', economyRange: 'Below EGP 20,000', advanced: 'Advanced', advancedRange: 'EGP 20,000 to 65,000',
-      legendary: 'Legendary', legendaryRange: 'Above EGP 65,000', accountCount: 'accounts',
-      latestEyebrow: 'Currently listed', latestTitle: 'Listed accounts', viewAll: 'View all accounts',
-      available: 'Available', reserved: 'Reserved', sold: 'Sold', level: 'Level', mythics: 'Mythics', collection: 'Collection', lab: 'Lab',
-      details: 'Details', watchVideo: 'Watch video', priceLabel: 'Price', priceUnavailable: 'Price not listed',
-      recommenderEyebrow: 'Account finder', recommenderTitle: 'Find an account for me', recommenderText: 'Set your budget and your top priority. We will choose from the listed accounts only.',
-      budget: 'Your budget', budgetPlaceholder: 'Enter maximum budget', priority: 'Your top priority',
-      priorityMythics: 'Mythic count', priorityLab: 'Lab', priorityLevel: 'Level', recommend: 'Find an account',
-      recommendationEmpty: 'Enter your budget and choose Find an account.', recommendationNoMatch: 'There is currently no listed account within that budget.',
-      recommendationResult: 'Suggested account', recommendationReasonMythics: 'It has the highest Mythic count within your budget.',
-      recommendationReasonLab: 'It has the highest lab count within your budget.',
-      recommendationReasonLevel: 'It has the highest level within your budget.',
-      recommendationPrice: 'Price', recommendationView: 'View details',
-      howEyebrow: 'Clear steps', howTitle: 'How to buy',
-      stepChooseTitle: 'Choose an account', stepChooseText: 'Review the price and specifications before choosing.',
-      stepVideoTitle: 'Watch the video', stepVideoText: 'Open the account video to review the details shown.',
-      stepContactTitle: 'Send your request', stepContactText: 'Contact us on WhatsApp or Telegram with the account code.',
-      stepFollowTitle: 'Continue with the store', stepFollowText: 'Discuss the remaining details directly with the store.',
-      sellEyebrow: 'Have an account?', sellTitle: 'Want to list your account?',
-      sellText: 'Send the main account details and the store will contact you to review the information.', sellCta: 'List your account',
-      contact: 'Contact us', quickLinks: 'Quick links', whatsapp: 'WhatsApp', telegram: 'Telegram',
-      noAccounts: 'There are no accounts to display right now.',
-      selectPriority: 'Choose your top priority',
-      currencyEGP: 'EGP', currencyUSD: 'USD',
-      pageTitle: 'Sheikh El3arab Store | PUBG MOBILE Accounts',
-      pageDescription: 'Browse Sheikh El3arab Store PUBG MOBILE accounts, review specifications and prices, and contact the store.',
-      recommendationInvalidBudget: 'Enter a numeric budget greater than zero.',
-      faqPageEyebrow: 'Important information', faqPageTitle: 'Frequently asked questions', faqPageIntro: 'Clear answers about browsing accounts, videos, and contacting the store.',
-      faqQ1: 'Can I buy and pay directly on the website?', faqA1: 'No. The website is for displaying accounts, specifications, and contact only. No financial transaction takes place on the website.',
-      faqQ2: 'How can I review an account?', faqA2: 'Open the account page to review the available information, then use its video link when one is provided.',
-      faqQ3: 'Are EGP and USD prices fixed?', faqA3: 'Prices entered in the account data are displayed as provided. When one currency is missing, the corresponding amount is calculated using the manually configured exchange rate.',
-      faqQ4: 'What do Available, Reserved, and Sold mean?', faqA4: 'These labels reflect the status recorded in the website data and may change. Contact the store to confirm the current status before making a decision.',
-      faqQ5: 'What if a linking method or specification is not listed?', faqA5: 'Missing details are not assumed. Only recorded specifications are displayed; missing information remains hidden or is marked as not mentioned in comparison views where needed.',
-      faqQ6: 'How can I contact the store?', faqA6: 'Use the WhatsApp or Telegram contact links on the website. The Telegram contact username is @PD_ARB.',
-      faqQ7: 'Can I request an account with specific specifications?', faqA7: 'Yes. Open the custom account request page, enter your budget and main specifications, then send the message through WhatsApp or Telegram.',
-      faqQ8: 'Is Sheikh El3arab Store affiliated with PUBG MOBILE or Krafton?', faqA8: 'No. Sheikh El3arab Store is independent and is not affiliated with Krafton or PUBG MOBILE. Trading game accounts may violate the game terms and could result in a ban or other action.',
-      faqQ9: 'Is trading game accounts permitted?', faqA9: 'Trading accounts may violate the game terms of service and could result in a ban or other action. Review the official game terms before making a decision.',
-      notFoundEyebrow: 'Unavailable link', notFoundTitle: 'Page not found', notFoundText: 'The link may be incorrect or the page may no longer be available. You can return home or browse the accounts.',
-      notFoundHome: 'Back to home', notFoundStore: 'Browse accounts',
-      footerIndependent: 'Sheikh El3arab Store is independent and is not affiliated with Krafton or PUBG MOBILE.',
-      footerDisclaimer: 'Trading game accounts may violate the game terms and could result in a ban or other action.',
-      legalHeading: 'Important notice',
+      heroEyebrow: 'Your PUBG MOBILE account destination',
+      heroTitle: 'Your next account starts here',
+      heroText: 'Browse available accounts, review their specifications, and watch each account video before contacting us.',
+      browseAccounts: 'Browse accounts', customRequest: 'Request an account',
+      categoriesEyebrow: 'Choose your range', categoriesTitle: 'Accounts by budget',
+      categoryEconomy: 'Economy', categoryMedium: 'Advanced', categoryVIP: 'Legendary',
+      categoryAll: 'All accounts', categoryAllDesc: 'Browse all listed accounts',
+      favoritesPageTitle: 'Favorites', favoritesPageIntro: 'Accounts you saved to return to easily.',
+      finderEyebrow: 'Account finder', finderTitle: 'Not sure which account to choose? Let us help.', finderText: 'Enter your budget and choose the specification that matters most to you. We will recommend the best matching available account.', finderBudget: 'Your maximum budget', finderBudgetPlaceholder: 'Enter your amount', finderPriority: 'Your top priority', finderSubmit: 'Recommend an account',
+      categoryEconomyDesc: 'Below EGP 20,000', categoryMediumDesc: 'EGP 20,000 to 65,000',
+      categoryVIPDesc: 'Above EGP 65,000',
+      accountsEyebrow: 'Available accounts', accountsTitle: 'Choose your account',
+      allAccounts: 'View all accounts', available: 'Available', reserved: 'Reserved', sold: 'Sold',
+      level: 'Level', mythic: 'Mythics', collection: 'Collections', lab: 'Lab',
+      viewDetails: 'View details', watchVideo: 'Watch video',
+      stepsEyebrow: 'Simple and clear steps', stepsTitle: 'How to buy',
+      step1Title: 'Choose an account', step1Text: 'Browse the accounts and review their specifications and prices.',
+      step2Title: 'Watch the video', step2Text: 'Open the account video and review the details shown.',
+      step3Title: 'Send your inquiry', step3Text: 'Contact us on WhatsApp or Telegram with the account code.',
+      step4Title: 'Receive it', step4Text: 'Arrange the handover details directly with the store.',
+      sellEyebrow: 'Have an account?', sellTitle: 'Want to list your account for sale?',
+      sellText: 'Send the account specifications and your preferred contact method so the store can review the details with you.',
+      sellCTA: 'List your account',
+      faqEyebrow: 'Quick information', faqTitle: 'Frequently asked questions',
+      faq1Q: 'How can I see an account’s details?',
+      faq1A: 'Open its account page and watch the linked video, then contact us with any questions.',
+      faq2Q: 'How can I contact the store?',
+      faq2A: 'You can reach us through WhatsApp or Telegram using the website buttons.',
+      faq3Q: 'Can I pay through the website?',
+      faq3A: 'The website is for account listings and communication only. It has no online payment feature.',
+      contactUs: 'Contact us', quickLinks: 'Quick links',
+      footerText: 'PUBG MOBILE account listings and direct inquiries.',
+      whatsapp: 'WhatsApp', telegram: 'Telegram',
+      priceUnavailable: 'Price unavailable',
+      categoryLabel: 'Category',
+      menuOpen: 'Open menu', menuClose: 'Close menu',
+      currencyLabel: 'Currency', languageLabel: 'Language',
+      accountCode: 'Account code',
+      noLevel: 'Not listed',
+      'faqNav': 'FAQ',
+      'reviews': 'Customer reviews',
+      'footerIndependent': 'SHEIKH EL3ARAB STORE is independent and is not affiliated with Krafton or PUBG MOBILE.',
+      'footerDisclaimer': 'Buying and selling accounts violates PUBG MOBILE terms of service and may result in an account ban.',
+      'faqPageEyebrow': 'Before you contact us',
+      'faqPageTitle': 'Frequently asked questions',
+      'faqPageIntro': 'Clear answers about browsing, videos, contact, and account listings.',
+      'faqBrowseQ': 'How do I browse the accounts?',
+      'faqBrowseA': 'Open the store page and use search and filters by price, category, or specifications. Open any account to review its details and price.',
+      'faqVideoQ': 'How do I watch an account video?',
+      'faqVideoA': 'On the account page, select the video button. Telegram videos open in a new tab, while YouTube or MP4 videos appear inside the account page when added.',
+      'faqContactQ': 'How can I contact SHEIKH EL3ARAB STORE?',
+      'faqContactA': 'You can contact the store for inquiries through WhatsApp or Telegram using the contact details on the website.',
+      'faqPaymentQ': 'Can I pay or enter card details on the website?',
+      'faqPaymentA': 'No. The website is for account listings and communication only. It has no online payment, card-detail forms, or wallet-number fields.',
+      'faqStatusQ': 'What does an account status mean?',
+      'faqStatusA': 'Available means the account is listed for inquiries. Reserved or sold means its recorded status has changed. Contact us to confirm the current status before making arrangements.',
+      'faqCustomQ': 'Can I request an account with specific features?',
+      'faqCustomA': 'Yes. Open the custom account request page and send your budget, level, required features, and notes.',
+      'faqSellQ': 'Can I list my account for sale?',
+      'faqSellA': 'Yes. Use the sell-an-account form and submit only the information available to you. Never send a password or confidential details.',
+      'faqRulesQ': 'Is the store affiliated with PUBG MOBILE?',
+      'faqRulesA': 'No. SHEIKH EL3ARAB STORE is independent and is not affiliated with Krafton or PUBG MOBILE. Buying and selling accounts violates the game’s terms of service and may result in an account ban.',
+      'notFoundEyebrow': '404 · Page not found',
+      'notFoundTitle': 'This page cannot be found',
+      'notFoundText': 'The link may be incorrect or the page may have moved. Return home or browse the listed accounts.',
+      'backHome': 'Back to home',
+      'browseAccounts404': 'Browse accounts',
+      'reviewPageEyebrow': 'Customer reviews',
+      'reviewPageTitle': 'Customer reviews',
+      'reviewPageIntro': 'Published customer experiences about the store.',
+      'noReviews': 'There are no published reviews at this time.'
     }
   };
 
   function getLanguage() {
-    return window.HimaUtils ? window.HimaUtils.getLanguage() : 'ar';
+    const saved = window.HimaUtils ? window.HimaUtils.storageGet('language', null) : null;
+    return saved === 'en' || saved === 'ar' ? saved : window.HIMA_CONFIG.DEFAULT_LANGUAGE;
   }
 
   function t(key, language) {
@@ -122,45 +175,40 @@
   }
 
   function apply(root, language) {
-    const target = root || document;
     const lang = language || getLanguage();
-    target.querySelectorAll('[data-i18n]').forEach(function (element) {
+    const scope = root || document;
+    scope.querySelectorAll('[data-i18n]').forEach(function (element) {
       const key = element.getAttribute('data-i18n');
       element.textContent = t(key, lang);
     });
-    target.querySelectorAll('[data-i18n-placeholder]').forEach(function (element) {
+    scope.querySelectorAll('[data-i18n-placeholder]').forEach(function (element) {
       const key = element.getAttribute('data-i18n-placeholder');
       element.setAttribute('placeholder', t(key, lang));
     });
-    target.querySelectorAll('[data-i18n-aria-label]').forEach(function (element) {
-      const key = element.getAttribute('data-i18n-aria-label');
+    scope.querySelectorAll('[data-i18n-aria]').forEach(function (element) {
+      const key = element.getAttribute('data-i18n-aria');
       element.setAttribute('aria-label', t(key, lang));
     });
-    if (target === document || target === document.documentElement) {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (scope === document || scope === document.documentElement) {
       const titleNode = document.querySelector('title');
-      if (titleNode) {
-        const pageTitle = lang === 'ar' ? titleNode.getAttribute('data-page-title-ar') : titleNode.getAttribute('data-page-title-en');
-        document.title = pageTitle || titleNode.textContent || t('pageTitle', lang);
-      }
       const description = document.querySelector('meta[name="description"]');
-      if (description) {
-        const pageDescription = lang === 'ar' ? description.getAttribute('data-page-description-ar') : description.getAttribute('data-page-description-en');
-        if (pageDescription) description.setAttribute('content', pageDescription);
-      }
       const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) {
-        const pageTitle = lang === 'ar' ? ogTitle.getAttribute('data-page-title-ar') : ogTitle.getAttribute('data-page-title-en');
-        if (pageTitle) ogTitle.setAttribute('content', pageTitle);
-      }
       const ogDescription = document.querySelector('meta[property="og:description"]');
-      if (ogDescription) {
-        const pageDescription = lang === 'ar' ? ogDescription.getAttribute('data-page-description-ar') : ogDescription.getAttribute('data-page-description-en');
-        if (pageDescription) ogDescription.setAttribute('content', pageDescription);
+      function localized(node, prefix, fallback) {
+        if (!node) return fallback;
+        const value = node.getAttribute(prefix + '-' + lang);
+        return value || node.getAttribute(prefix + '-ar') || fallback;
       }
+      const pageTitle = localized(titleNode, 'data-title', t('pageTitle', lang));
+      const pageDescription = localized(description, 'data-description', t('pageDescription', lang));
+      if (titleNode) titleNode.textContent = pageTitle;
+      if (description) description.setAttribute('content', pageDescription);
+      if (ogTitle) ogTitle.setAttribute('content', localized(ogTitle, 'data-title', pageTitle));
+      if (ogDescription) ogDescription.setAttribute('content', localized(ogDescription, 'data-description', pageDescription));
     }
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }
 
-  window.HimaI18n = Object.freeze({ t: t, apply: apply, messages: messages });
+  window.HimaI18n = Object.freeze({ t: t, apply: apply, getLanguage: getLanguage });
 })();

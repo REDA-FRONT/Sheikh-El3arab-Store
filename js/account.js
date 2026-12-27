@@ -2,267 +2,233 @@
   'use strict';
 
   const utils = window.HimaUtils;
-  const i18n = window.HimaI18n;
-  let currentAccount = null;
-  let initialized = false;
-  let lang = utils.getLanguage();
-  let currency = utils.getCurrency();
-
   const copy = {
     ar: {
-      missing: 'الحساب غير موجود', missingText: 'الكود غير صحيح أو أن الحساب لم يعد ضمن الحسابات المعروضة.', backStore: 'العودة للمتجر',
-      eyebrow: 'تفاصيل الحساب', status: 'الحالة', price: 'السعر', prices: 'الأسعار المعروضة', specs: 'المواصفات', level: 'اللفل', mythics: 'الميثك', collection: 'المجموعات', lab: 'المختبر', linking: 'الربط', notListed: 'غير مذكور',
-      description: 'الوصف والتفاصيل', features: 'أبرز المواصفات', video: 'فيديو الحساب', watchTelegram: 'شاهد الفيديو على تليجرام', watchYoutube: 'شاهد الفيديو', noVideo: 'لا يوجد فيديو مضاف لهذا الحساب.',
-      favorite: 'إضافة للمفضلة', unfavorite: 'إزالة من المفضلة', compare: 'إضافة للمقارنة', compareDone: 'تمت الإضافة للمقارنة', compareExists: 'الحساب موجود بالفعل في المقارنة.', compareLimit: 'المقارنة تستوعب 3 حسابات فقط.', addCart: 'أضف للسلة', buyNow: 'اشتري الآن', cartAdded: 'تمت إضافة الحساب للسلة.', cartExists: 'الحساب موجود بالفعل في السلة.', share: 'مشاركة الحساب', copied: 'تم نسخ رابط الحساب.', copyFailed: 'تعذر نسخ الرابط. يمكنك نسخه من شريط العنوان.',
-      contact: 'استفسر عن الحساب', whatsapp: 'اسأل عبر واتساب', telegram: 'اسأل عبر تليجرام', unavailable: 'هذا الحساب غير متاح حاليًا', similar: 'حسابات أخرى قد تهمك', recent: 'شوهدت مؤخرًا', details: 'التفاصيل', pricePer100: 'السعر لكل 100 ميثك',
-      titleSuffix: 'تفاصيل الحساب | شيخ العرب ستور', descriptionMeta: 'تفاصيل حساب PUBG MOBILE لدى شيخ العرب ستور. راجع السعر والمواصفات وشاهد الفيديو وتواصل مع المتجر.',
-      toastFavoriteAdd: 'تمت إضافة الحساب للمفضلة.', toastFavoriteRemove: 'تمت إزالة الحساب من المفضلة.', compareError: 'تعذر حفظ التغيير على هذا الجهاز.'
+      home: 'الرئيسية', store: 'المتجر', loading: 'جاري تحميل تفاصيل الحساب...', notFoundTitle: 'الحساب غير موجود', notFoundText: 'تأكد من كود الحساب أو ارجع إلى المتجر لتصفح الحسابات المتاحة.', backToStore: 'العودة إلى المتجر',
+      available: 'متاح', reserved: 'محجوز', sold: 'مباع', level: 'اللفل', mythic: 'ميثك', collection: 'المجموعات', lab: 'المختبر', category: 'الفئة', economy: 'اقتصادي', medium: 'متقدم', vip: 'أسطوري',
+      videoTitle: 'فيديو الحساب', telegramVideo: 'شاهد الفيديو على تليجرام', telegramVideoText: 'افتح فيديو الحساب في تبويب جديد وراجع التفاصيل المعروضة.', videoUnavailable: 'لا يوجد فيديو مضاف لهذا الحساب.',
+      description: 'وصف الحساب', features: 'أبرز المواصفات', price: 'السعر', egp: 'السعر بالجنيه', usd: 'السعر بالدولار', buyNow: 'اشتري الآن', addCart: 'أضف إلى السلة', addedCart: 'تمت إضافة الحساب إلى السلة.', existsCart: 'الحساب موجود بالفعل في السلة.', compare: 'أضف للمقارنة', compared: 'تمت إضافة الحساب للمقارنة.', existsCompare: 'الحساب موجود بالفعل في المقارنة.', compareLimit: 'يمكن مقارنة 3 حسابات كحد أقصى.', unavailable: 'الحساب غير متاح حاليًا للشراء من خلال السلة.', askWhatsApp: 'اسأل على واتساب', askTelegram: 'اسأل على تليجرام',
+      linkType: 'الربط', related: 'حسابات قد تهمك', contactError: 'تعذر حفظ التغيير على هذا الجهاز.',
+      accountMessage: 'مرحبًا شيخ العرب ستور، عندي استفسار عن الحساب', accountLabel: 'الحساب', favorite: 'أضف للمفضلة', favoriteAdded: 'تمت الإضافة للمفضلة.', favoriteExists: 'الحساب محفوظ بالفعل.'
     },
     en: {
-      missing: 'Account not found', missingText: 'The account code is invalid or the account is no longer listed.', backStore: 'Back to store',
-      eyebrow: 'Account details', status: 'Status', price: 'Price', prices: 'Listed prices', specs: 'Specifications', level: 'Level', mythics: 'Mythics', collection: 'Collection', lab: 'Lab', linking: 'Account link', notListed: 'Not listed',
-      description: 'Description and details', features: 'Key features', video: 'Account video', watchTelegram: 'Watch video on Telegram', watchYoutube: 'Watch video', noVideo: 'No video has been added for this account.',
-      favorite: 'Add to favorites', unfavorite: 'Remove from favorites', compare: 'Add to comparison', compareDone: 'Added to comparison', compareExists: 'This account is already in comparison.', compareLimit: 'You can compare up to 3 accounts.', addCart: 'Add to cart', buyNow: 'Buy now', cartAdded: 'Account added to cart.', cartExists: 'This account is already in the cart.', share: 'Share account', copied: 'Account link copied.', copyFailed: 'Could not copy the link. You can copy it from the address bar.',
-      contact: 'Ask about this account', whatsapp: 'Ask on WhatsApp', telegram: 'Ask on Telegram', unavailable: 'This account is currently unavailable', similar: 'You may also like', recent: 'Recently viewed', details: 'Details', pricePer100: 'Price per 100 Mythics',
-      titleSuffix: 'Account details | Sheikh El3arab Store', descriptionMeta: 'Sheikh El3arab Store PUBG MOBILE account details. Review the price and specifications, watch the video, and contact the store.',
-      toastFavoriteAdd: 'Account added to favorites.', toastFavoriteRemove: 'Account removed from favorites.', compareError: 'Could not save this change on this device.'
+      home: 'Home', store: 'Store', loading: 'Loading account details...', notFoundTitle: 'Account not found', notFoundText: 'Check the account code or return to the store to browse available accounts.', backToStore: 'Back to store',
+      available: 'Available', reserved: 'Reserved', sold: 'Sold', level: 'Level', mythic: 'Mythics', collection: 'Collections', lab: 'Lab', category: 'Category', economy: 'Economy', medium: 'Advanced', vip: 'Legendary',
+      videoTitle: 'Account video', telegramVideo: 'Watch video on Telegram', telegramVideoText: 'Open the account video in a new tab and review the details shown.', videoUnavailable: 'No video has been added for this account.',
+      description: 'Account description', features: 'Key specifications', price: 'Price', egp: 'Price in EGP', usd: 'Price in USD', buyNow: 'Buy now', addCart: 'Add to cart', addedCart: 'Account added to cart.', existsCart: 'This account is already in the cart.', compare: 'Add to compare', compared: 'Account added to comparison.', existsCompare: 'This account is already in comparison.', compareLimit: 'You can compare up to 3 accounts.', unavailable: 'This account is not currently available to add to the cart.', askWhatsApp: 'Ask on WhatsApp', askTelegram: 'Ask on Telegram',
+      linkType: 'Account linking', related: 'You may also like', contactError: 'Could not save the change on this device.',
+      accountMessage: 'Hello SHEIKH EL3ARAB STORE, I have a question about this account', accountLabel: 'Account', favorite: 'Save to favorites', favoriteAdded: 'Added to favorites.', favoriteExists: 'Already in favorites.'
     }
   };
+  let toastTimer = null;
 
-  function t(key) { return copy[lang][key] || copy.ar[key] || key; }
+  function lang() { return utils.getLanguage(); }
+  function t(key) { return copy[lang()][key] || copy.ar[key] || key; }
   function esc(value) { return utils.escapeHTML(value); }
-  function valid(value) { return utils.validNumber(value); }
-  function titleOf(account) {
-    const title = account && account.title || {};
-    return title[lang] || title.ar || title.en || (account && account.id) || '';
+  function accountId() { return new URLSearchParams(window.location.search).get('id') || ''; }
+  function metricExists(value) { return value !== null && value !== undefined && value !== ''; }
+
+  function applyCopy() {
+    document.querySelectorAll('[data-account-copy]').forEach(function (element) {
+      const key = element.getAttribute('data-account-copy');
+      element.textContent = t(key);
+    });
+    document.documentElement.lang = lang();
+    document.documentElement.dir = lang() === 'ar' ? 'rtl' : 'ltr';
   }
-  function localized(value) {
-    if (value === null || value === undefined || value === '') return '';
-    if (typeof value === 'object') return value[lang] || value.ar || value.en || '';
-    return value;
+
+  function renderStatus(status) {
+    const text = t(status === 'reserved' ? 'reserved' : status === 'sold' ? 'sold' : 'available');
+    return '<span class="status-tag status-' + esc(status) + '">' + esc(text) + '</span>';
   }
-  function specs(account) {
-    const rows = [];
-    if (valid(account.level)) rows.push([t('level'), account.level]);
-    if (valid(account.mythicCount)) rows.push([t('mythics'), account.mythicCount]);
-    if (valid(account.collection)) rows.push([t('collection'), account.collection]);
-    if (valid(account.labCount)) rows.push([t('lab'), account.labCount]);
-    if (account.link !== null && account.link !== undefined && account.link !== '') {
-      const linking = localized(account.link);
-      if (linking) rows.push([t('linking'), linking]);
-    }
-    return rows;
+
+  function renderMetric(label, value) {
+    if (!metricExists(value)) return '';
+    return '<div class="account-metric-box"><span>' + esc(t(label)) + '</span><strong>' + esc(value) + '</strong></div>';
   }
-  function statusLabel(status) {
-    const values = {
-      ar: { available: 'متاح', reserved: 'محجوز', sold: 'مباع' },
-      en: { available: 'Available', reserved: 'Reserved', sold: 'Sold' }
-    };
-    return values[lang][status] || t('notListed');
-  }
-  function getVideoMarkup(account) {
+
+  function renderVideo(account) {
     const video = account.video || { type: 'none', src: '' };
     if (video.type === 'telegram') {
-      const url = utils.safeExternalUrl(video.src);
-      if (!url) return '';
-      return '<div class="telegram-video-cover"><div class="telegram-video-logo"><img src="assets/logo-emblem.png" alt="" onerror="this.hidden=true;this.parentElement.querySelector(\'.telegram-logo-fallback\').hidden=false"><span class="telegram-logo-fallback" hidden>' + esc(lang === 'ar' ? window.SHEIKH_CONFIG.STORE_NAME_AR : window.SHEIKH_CONFIG.STORE_NAME) + '</span></div><p>' + esc(lang === 'ar' ? 'شاهد تفاصيل الحساب في الفيديو المرفق.' : 'Watch the account details in the attached video.') + '</p><a class="button button-gold" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><i data-lucide="play-circle"></i><span>' + esc(t('watchTelegram')) + '</span><i data-lucide="external-link"></i></a></div>';
+      const url = utils.safeHttpUrl(video.src);
+      if (!url) return '<div class="video-missing"><div><i data-lucide="video-off" aria-hidden="true"></i><p>' + esc(t('videoUnavailable')) + '</p></div></div>';
+      return '<div class="telegram-video-cover"><img src="assets/logo.jpg" alt="SHEIKH EL3ARAB STORE" width="100" height="100"><strong>SHEIKH EL3ARAB STORE</strong><p>' + esc(t('telegramVideoText')) + '</p><a class="button button-primary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><i data-lucide="play-circle" aria-hidden="true"></i><span>' + esc(t('telegramVideo')) + '</span></a></div>';
     }
     if (video.type === 'youtube') {
-      const id = youtubeId(video.src);
-      if (!id) return '';
-      return '<div class="account-youtube-wrap"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(id) + '" title="' + esc(t('video')) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+      const embedUrl = youtubeEmbedUrl(video.src);
+      if (!embedUrl) return '<div class="video-missing"><div><i data-lucide="video-off" aria-hidden="true"></i><p>' + esc(t('videoUnavailable')) + '</p></div></div>';
+      return '<iframe src="' + esc(embedUrl) + '" title="' + esc(t('videoTitle')) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
     }
-    return '';
+    if (video.type === 'mp4') {
+      const mp4Url = utils.safeHttpUrl(video.src);
+      if (!mp4Url) return '<div class="video-missing"><div><i data-lucide="video-off" aria-hidden="true"></i><p>' + esc(t('videoUnavailable')) + '</p></div></div>';
+      return '<video controls playsinline preload="metadata"><source src="' + esc(mp4Url) + '" type="video/mp4"></video>';
+    }
+    return '<div class="video-missing"><div><i data-lucide="video-off" aria-hidden="true"></i><p>' + esc(t('videoUnavailable')) + '</p></div></div>';
   }
-  function youtubeId(value) {
-    const url = utils.safeExternalUrl(value);
-    if (!url) return '';
+
+  function youtubeEmbedUrl(value) {
+    const safe = utils.safeHttpUrl(value);
+    if (!safe) return '';
     try {
-      const parsed = new URL(url);
+      const parsed = new URL(safe);
       let id = '';
-      if (parsed.hostname === 'youtu.be') id = parsed.pathname.split('/').filter(Boolean)[0] || '';
-      else if (/(^|\.)youtube\.com$/.test(parsed.hostname) || parsed.hostname === 'youtube-nocookie.com') {
+      if (parsed.hostname === 'youtu.be' || parsed.hostname === 'www.youtu.be') id = parsed.pathname.replace(/^\//, '').split('/')[0];
+      if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com'].includes(parsed.hostname)) {
         if (parsed.pathname === '/watch') id = parsed.searchParams.get('v') || '';
-        else if (/^\/(embed|shorts)\//.test(parsed.pathname)) id = parsed.pathname.split('/')[2] || '';
+        else if (parsed.pathname.indexOf('/embed/') === 0 || parsed.pathname.indexOf('/shorts/') === 0) id = parsed.pathname.split('/')[2] || '';
       }
-      return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : '';
-    } catch (error) { return ''; }
+      if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return '';
+      return 'https://www.youtube-nocookie.com/embed/' + id;
+    } catch (error) {
+      return '';
+    }
   }
+
   function renderRelated(account) {
-    const host = document.getElementById('similar-grid');
-    const section = document.getElementById('similar-section');
-    if (!host || !section) return;
     const others = utils.getAccounts().filter(function (item) { return item.id !== account.id; });
     const category = utils.getCategory(account);
-    others.sort(function (a, b) {
-      const sameA = utils.getCategory(a) === category ? 0 : 1;
-      const sameB = utils.getCategory(b) === category ? 0 : 1;
-      if (sameA !== sameB) return sameA - sameB;
-      const pa = utils.getAccountPrice(a, currency), pb = utils.getAccountPrice(b, currency);
-      const target = utils.getAccountPrice(account, currency);
-      const da = pa === null || target === null ? Infinity : Math.abs(pa - target);
-      const db = pb === null || target === null ? Infinity : Math.abs(pb - target);
-      return da - db;
-    });
-    const list = others.slice(0, 3);
-    section.hidden = !list.length;
-    host.innerHTML = list.map(renderMiniCard).join('');
+    const related = others.filter(function (item) { return utils.getCategory(item) === category; }).concat(others.filter(function (item) { return utils.getCategory(item) !== category; })).slice(0, 3);
+    if (!related.length) return '';
+    return '<section class="section account-related"><div class="section-heading"><div><span class="section-kicker">SHEIKH EL3ARAB STORE</span><h2>' + esc(t('related')) + '</h2></div></div><div class="accounts-grid">' + related.map(function (item) { return utils.createAccountCard(item); }).join('') + '</div></section>';
+  }
+
+  function renderNotFound() {
+    const host = document.getElementById('account-detail-root');
+    const mobile = document.getElementById('mobile-buy-bar');
+    if (mobile) mobile.hidden = true;
+    if (host) host.innerHTML = '<div class="account-panel account-not-found"><i data-lucide="circle-help" aria-hidden="true"></i><h1>' + esc(t('notFoundTitle')) + '</h1><p>' + esc(t('notFoundText')) + '</p><a class="button button-primary" href="store.html">' + esc(t('backToStore')) + '</a></div>';
     if (window.HimaLayout) window.HimaLayout.icons(host);
-    if (window.HimaHome) window.HimaHome.observe(host);
+    document.title = t('notFoundTitle') + ' | SHEIKH EL3ARAB STORE';
   }
-  function renderMiniCard(account) {
-    const price = utils.formatPrice(account, currency, lang);
-    return '<a class="mini-account-card" href="account.html?id=' + encodeURIComponent(account.id) + '"><span class="account-id">' + esc(account.id) + '</span><strong>' + esc(titleOf(account)) + '</strong>' + (price ? '<span>' + esc(price) + '</span>' : '') + '</a>';
-  }
-  function renderRecent(account) {
-    const host = document.getElementById('account-recent-grid');
-    const section = document.getElementById('account-recent-section');
-    if (!host || !section) return;
-    const recent = utils.getRecent().filter(function (id) { return id !== account.id; }).map(utils.getAccountById).filter(Boolean).slice(0, 4);
-    section.hidden = !recent.length;
-    host.innerHTML = recent.map(renderMiniCard).join('');
-    if (window.HimaLayout) window.HimaLayout.icons(host);
-  }
-  function render() {
-    const host = document.getElementById('account-root');
+
+  function render(account) {
+    const host = document.getElementById('account-detail-root');
     if (!host) return;
-    const id = new URLSearchParams(window.location.search).get('id') || '';
-    currentAccount = utils.getAccountById(id);
-    if (!currentAccount) {
-      const missingTitle = t('missing') + ' | ' + window.SHEIKH_CONFIG.STORE_NAME;
-      document.title = missingTitle;
-      const titleNode = document.querySelector('title');
-      if (titleNode) titleNode.textContent = missingTitle;
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute('content', missingTitle);
-      host.innerHTML = '<section class="section account-missing"><div class="container"><div class="account-missing-card"><span class="account-id">SHEIKH EL3ARAB STORE</span><h1>' + esc(t('missing')) + '</h1><p>' + esc(t('missingText')) + '</p><a class="button button-gold" href="store.html">' + esc(t('backStore')) + '</a></div></div></section>';
-      const bar = document.getElementById('mobile-account-bar');
-      if (bar) bar.hidden = true;
-      return;
-    }
-    utils.addToRecent(currentAccount.id);
-    const title = titleOf(currentAccount);
-    const prices = utils.formatDualPrice(currentAccount, lang);
-    const currentPrice = utils.formatPrice(currentAccount, currency, lang);
-    const category = utils.getCategory(currentAccount);
-    const categoryName = category ? (lang === 'ar' ? ({ economy: 'اقتصادي', advanced: 'متقدم', legendary: 'أسطوري' }[category]) : ({ economy: 'Economy', advanced: 'Advanced', legendary: 'Legendary' }[category])) : '';
-    const rows = specs(currentAccount);
-    const featureList = Array.isArray(currentAccount.features) ? currentAccount.features.filter(function (item) { return item !== null && item !== undefined && String(item).trim(); }) : [];
-    const description = localized(currentAccount.description);
-    const favorite = utils.getFavorites().includes(currentAccount.id);
-    const videoMarkup = getVideoMarkup(currentAccount);
-    const hasVideo = !!(currentAccount.video && currentAccount.video.type && currentAccount.video.type !== 'none' && videoMarkup);
-    const contactMessage = utils.contactMessage(currentAccount, '', lang);
-    const whatsapp = utils.buildWhatsAppUrl(contactMessage);
-    const telegram = utils.buildTelegramUrl(contactMessage);
-    const per100 = valid(currentAccount.mythicCount) && Number(currentAccount.mythicCount) > 0 && utils.getAccountPrice(currentAccount, currency) !== null
-      ? utils.formatMoney(Math.round(utils.getAccountPrice(currentAccount, currency) / Number(currentAccount.mythicCount) * 100), currency, lang) : '';
+    const language = lang();
+    const title = account.title && (account.title[language] || account.title.ar || account.title.en) || '';
+    const category = utils.getCategory(account);
+    const categoryName = category ? (category === 'legendary' ? t('vip') : category === 'advanced' ? t('medium') : t('economy')) : '';
+    const priceEGP = utils.formatPrice(account, 'EGP', language);
+    const priceUSD = utils.formatPrice(account, 'USD', language);
+    const priceRows = (priceEGP ? '<div class="price-line primary-price"><span>' + esc(t('egp')) + '</span><strong>' + esc(priceEGP) + '</strong></div>' : '') +
+      (priceUSD ? '<div class="price-line"><span>' + esc(t('usd')) + '</span><strong>' + esc(priceUSD) + '</strong></div>' : '');
+    const features = Array.isArray(account.features) ? account.features : [];
+    const description = account.description && (account.description[language] || account.description.ar || account.description.en) || '';
+    const linkValue = account.link && (account.link[language] || account.link.ar || account.link.en) || '';
+    const available = account.status === 'available';
+    const buyHref = 'order.html?id=' + encodeURIComponent(account.id);
+    const buyAction = available
+      ? '<a class="button button-primary" href="' + esc(buyHref) + '"><i data-lucide="shopping-bag" aria-hidden="true"></i><span>' + esc(t('buyNow')) + '</span></a>'
+      : '<button class="button button-primary" type="button" disabled><i data-lucide="shopping-bag" aria-hidden="true"></i><span>' + esc(t('buyNow')) + '</span></button>';
+    const accountMessage = utils.buildAccountMessage(account, language);
+    const whatsappUrl = utils.buildWhatsAppURL(accountMessage);
+    const telegramUrl = utils.buildTelegramURL();
+    const metrics = [
+      renderMetric('level', account.level),
+      renderMetric('mythic', account.mythicCount),
+      renderMetric('collection', account.collection),
+      renderMetric('lab', account.labCount)
+    ].filter(Boolean).join('');
 
-    const accountPageTitle = title + ' | ' + t('titleSuffix');
-    document.title = accountPageTitle;
-    const titleNode = document.querySelector('title');
-    if (titleNode) titleNode.textContent = accountPageTitle;
+    document.getElementById('breadcrumb-account-code').textContent = account.id;
+    host.innerHTML = '<div class="account-detail-grid">' +
+      '<div class="account-main-column">' +
+        '<section class="account-panel"><div class="account-page-head"><div><span class="account-code-large">' + esc(account.id) + '</span><h1>' + esc(title) + '</h1>' + (categoryName ? '<span class="category-tag category-' + esc(category) + ' account-page-category">' + esc(categoryName) + '</span>' : '') + '</div><div class="account-head-status">' + renderStatus(account.status) + '</div></div>' +
+        '<h2 class="account-panel-title"><i data-lucide="clapperboard" aria-hidden="true"></i>' + esc(t('videoTitle')) + '</h2><div class="account-video-frame">' + renderVideo(account) + '</div>' +
+        (metrics ? '<div class="account-metrics-large">' + metrics + '</div>' : '') + '</section>' +
+        (description ? '<section class="account-panel"><h2 class="account-panel-title"><i data-lucide="file-text" aria-hidden="true"></i>' + esc(t('description')) + '</h2><p class="account-description">' + esc(description) + '</p></section>' : '') +
+        (features.length ? '<section class="account-panel"><h2 class="account-panel-title"><i data-lucide="list-checks" aria-hidden="true"></i>' + esc(t('features')) + '</h2><ul class="account-features-list">' + features.map(function (feature) { return '<li><i data-lucide="check-circle-2" aria-hidden="true"></i><span>' + esc(feature) + '</span></li>'; }).join('') + '</ul></section>' : '') +
+      '</div>' +
+      '<aside class="account-side-column">' +
+        '<section class="account-panel">' + (priceRows ? '<h2 class="account-panel-title"><i data-lucide="tags" aria-hidden="true"></i>' + esc(t('price')) + '</h2><div class="price-lines">' + priceRows + '</div>' : '') +
+          '<div class="account-primary-actions">' + buyAction +
+          '<button class="button button-secondary" type="button" data-account-cart="' + esc(account.id) + '"' + (available ? '' : ' disabled') + '><i data-lucide="shopping-cart" aria-hidden="true"></i><span>' + esc(t('addCart')) + '</span></button></div>' +
+          '<div class="account-secondary-actions"><button class="button button-outline" type="button" data-account-compare="' + esc(account.id) + '"><i data-lucide="scale" aria-hidden="true"></i><span>' + esc(t('compare')) + '</span></button><button class="button button-outline" type="button" data-account-favorite="' + esc(account.id) + '"><i data-lucide="heart" aria-hidden="true"></i><span>' + esc(t('favorite')) + '</span></button><a class="button button-outline" href="' + esc(whatsappUrl) + '" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i><span>' + esc(t('askWhatsApp')) + '</span></a></div>' +
+          '<a class="button button-secondary account-telegram-button" href="' + esc(telegramUrl) + '" target="_blank" rel="noopener noreferrer"><i data-lucide="send" aria-hidden="true"></i><span>' + esc(t('askTelegram')) + '</span></a>' +
+        '</section>' +
+        (linkValue ? '<section class="account-panel"><div class="account-link-row"><span>' + esc(t('linkType')) + '</span><strong>' + esc(linkValue) + '</strong></div></section>' : '') +
+      '</aside>' +
+    '</div>' + renderRelated(account);
+
+    const mobile = document.getElementById('mobile-buy-bar');
+    if (mobile) {
+      mobile.hidden = !available;
+      mobile.innerHTML = available ? (priceEGP ? '<div class="mobile-buy-price"><span>' + esc(t('price')) + '</span><strong>' + esc(priceEGP) + '</strong></div>' : '') + '<a class="button button-primary" href="' + esc(buyHref) + '">' + esc(t('buyNow')) + '</a>' : '';
+    }
+    document.title = (language === 'ar' ? 'حساب ' : 'Account ') + account.id + ' | SHEIKH EL3ARAB STORE';
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    if (descriptionMeta) descriptionMeta.setAttribute('content', (language === 'ar' ? 'تفاصيل حساب ببجي موبايل ' : 'PUBG MOBILE account details ') + account.id + ' — ' + title);
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', accountPageTitle);
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) metaDescription.setAttribute('content', t('descriptionMeta'));
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) ogDescription.setAttribute('content', t('descriptionMeta'));
-
-    host.innerHTML = '<section class="account-page-hero"><div class="container account-heading"><div class="account-heading-copy"><span class="section-kicker">' + esc(t('eyebrow')) + ' · ' + esc(currentAccount.id) + '</span><h1>' + esc(title) + '</h1><div class="account-heading-tags"><span class="status-pill status-' + esc(currentAccount.status) + '">' + esc(statusLabel(currentAccount.status)) + '</span>' + (categoryName ? '<span class="category-badge category-' + esc(category) + '">' + esc(categoryName) + '</span>' : '') + '</div></div>' + (currentPrice ? '<div class="account-heading-price"><small>' + esc(t('price')) + ' · ' + esc(currency) + '</small><strong>' + esc(currentPrice) + '</strong>' + (prices ? '<span>' + esc(prices) + '</span>' : '') + '</div>' : '') + '</div></section>' +
-      '<section class="section account-content-section"><div class="container account-layout"><div class="account-main-column">' +
-      '<section class="account-panel"><div class="account-panel-heading"><h2>' + esc(t('specs')) + '</h2><span class="account-id">' + esc(currentAccount.id) + '</span></div><div class="account-spec-grid">' + rows.map(function (row) { return '<div class="account-spec"><span>' + esc(row[0]) + '</span><strong>' + esc(row[1]) + '</strong></div>'; }).join('') + '</div>' + (per100 ? '<div class="account-per100"><span>' + esc(t('pricePer100')) + '</span><strong>' + esc(per100) + '</strong></div>' : '') + '</section>' +
-      ((description || featureList.length) ? '<section class="account-panel"><div class="account-panel-heading"><h2>' + esc(t('description')) + '</h2></div>' + (description ? '<p class="account-description">' + esc(description) + '</p>' : '') + (featureList.length ? '<h3 class="account-subheading">' + esc(t('features')) + '</h3><ul class="account-feature-list">' + featureList.map(function (item) { return '<li><i data-lucide="check"></i><span>' + esc(item) + '</span></li>'; }).join('') + '</ul>' : '') + '</section>' : '') +
-      (hasVideo ? '<section class="account-panel" id="account-video-panel"><div class="account-panel-heading"><h2>' + esc(t('video')) + '</h2></div>' + videoMarkup + '</section>' : '') +
-      '<section class="account-panel account-actions-panel" id="account-contact"><div class="account-panel-heading"><h2>' + esc(t('contact')) + '</h2></div><div class="account-action-buttons"><a class="button button-wa" href="' + esc(whatsapp) + '" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i><span>' + esc(t('whatsapp')) + '</span></a><a class="button button-telegram" href="' + esc(telegram) + '" target="_blank" rel="noopener noreferrer"><i data-lucide="send"></i><span>' + esc(t('telegram')) + '</span></a></div></section>' +
-      '</div><aside class="account-side-column"><div class="account-side-card"><span class="section-kicker">' + esc(currentAccount.id) + '</span><h2>' + esc(title) + '</h2>' + (prices ? '<div class="account-side-price"><small>' + esc(t('prices')) + '</small><strong>' + esc(prices) + '</strong></div>' : '') + '<div class="account-side-buttons"><a class="button button-gold" href="order.html?id=' + encodeURIComponent(currentAccount.id) + '"' + (currentAccount.status === 'available' ? '' : ' aria-disabled="true" tabindex="-1"') + '><i data-lucide="shopping-bag"></i><span>' + esc(t('buyNow')) + '</span></a><button class="button button-outline" id="account-cart-button" type="button"' + (currentAccount.status === 'available' ? '' : ' disabled') + '><i data-lucide="shopping-cart"></i><span>' + esc(t('addCart')) + '</span></button><button class="button button-gold" id="account-favorite-button" type="button" aria-pressed="' + String(favorite) + '"><i data-lucide="heart"></i><span>' + esc(favorite ? t('unfavorite') : t('favorite')) + '</span></button><button class="button button-royal" id="account-compare-button" type="button"><i data-lucide="columns-3"></i><span>' + esc(t('compare')) + '</span></button><button class="button button-blue" id="account-share-button" type="button"><i data-lucide="share-2"></i><span>' + esc(t('share')) + '</span></button></div><p class="account-side-note">' + esc(statusLabel(currentAccount.status)) + '</p></div></aside></div></section>' +
-      '<section class="section account-related-section" id="similar-section"><div class="container"><div class="section-heading"><div><span class="section-kicker">' + esc(currentAccount.id) + '</span><h2>' + esc(t('similar')) + '</h2></div></div><div class="mini-account-grid" id="similar-grid"></div></div></section>' +
-      '<section class="section account-related-section" id="account-recent-section" hidden><div class="container"><div class="section-heading"><h2>' + esc(t('recent')) + '</h2></div><div class="mini-account-grid" id="account-recent-grid"></div></div></section>';
-
-    const bar = document.getElementById('mobile-account-bar');
-    if (bar) {
-      bar.hidden = false;
-      bar.innerHTML = (currentPrice ? '<div class="mobile-account-price"><small>' + esc(t('price')) + '</small><strong>' + esc(currentPrice) + '</strong></div>' : '') + (currentAccount.status === 'available' ? '<a class="button button-gold button-small" href="order.html?id=' + encodeURIComponent(currentAccount.id) + '">' + esc(t('buyNow')) + '</a>' : '') + '<a class="button button-outline button-small" href="#account-contact">' + esc(t('contact')) + '</a>';
-    }
-    renderRelated(currentAccount);
-    renderRecent(currentAccount);
-    bindActions(currentAccount.id);
+    if (ogTitle) ogTitle.setAttribute('content', title + ' | SHEIKH EL3ARAB STORE');
     if (window.HimaLayout) window.HimaLayout.icons(host);
-    if (window.HimaHome) window.HimaHome.observe(host);
-    currency = utils.getCurrency();
-    lang = utils.getLanguage();
   }
-  function bindActions(id) {
-    const favoriteButton = document.getElementById('account-favorite-button');
-    if (favoriteButton) favoriteButton.addEventListener('click', function () {
-      const exists = utils.getFavorites().includes(id);
-      const result = exists ? { ok: utils.removeFromFavorites(id) } : utils.addToFavorites(id);
-      if (!result.ok) return notify(t('compareError'));
-      if (window.HimaLayout) window.HimaLayout.refreshCounts();
-      notify(exists ? t('toastFavoriteRemove') : t('toastFavoriteAdd'));
-      render();
-    });
-    const cartButton = document.getElementById('account-cart-button');
-    if (cartButton) cartButton.addEventListener('click', function () {
-      const exists = utils.getCart().includes(id);
-      const result = utils.addToCart(id);
-      if (!result.ok) return notify(t('compareError'));
-      if (window.HimaLayout) window.HimaLayout.refreshCounts();
-      notify(exists ? t('cartExists') : t('cartAdded'));
-    });
-    const compareButton = document.getElementById('account-compare-button');
-    if (compareButton) compareButton.addEventListener('click', function () {
-      const result = utils.addToCompare(id);
-      if (!result.ok && result.reason === 'limit') return notify(t('compareLimit'));
-      if (!result.ok) return notify(t('compareError'));
-      if (window.HimaLayout) window.HimaLayout.refreshCounts();
-      notify(result.reason === 'exists' ? t('compareExists') : t('compareDone'));
-    });
-    const shareButton = document.getElementById('account-share-button');
-    if (shareButton) shareButton.addEventListener('click', shareAccount);
-  }
-  async function shareAccount() {
-    const shareData = { title: titleOf(currentAccount), text: window.SHEIKH_CONFIG.STORE_NAME, url: window.location.href };
-    if (navigator.share) {
-      try { await navigator.share(shareData); return; }
-      catch (error) { if (error && error.name === 'AbortError') return; }
-    }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(window.location.href);
-      else fallbackCopy(window.location.href);
-      notify(t('copied'));
-    } catch (error) {
-      try { fallbackCopy(window.location.href); notify(t('copied')); }
-      catch (copyError) { notify(t('copyFailed')); }
-    }
-  }
-  function fallbackCopy(value) {
-    const input = document.createElement('textarea');
-    input.value = value; input.setAttribute('readonly', '');
-    input.style.position = 'fixed'; input.style.opacity = '0'; input.style.insetInlineStart = '-9999px';
-    document.body.appendChild(input); input.select();
-    const ok = document.execCommand('copy');
-    input.remove();
-    if (!ok) throw new Error('Copy failed');
-  }
-  function notify(message) {
+
+  function showToast(message) {
     let toast = document.getElementById('account-toast');
-    if (!toast) { toast = document.createElement('div'); toast.id = 'account-toast'; toast.className = 'store-toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast); }
-    toast.textContent = message; toast.classList.add('is-visible');
-    window.clearTimeout(toast._timer);
-    toast._timer = window.setTimeout(function () { toast.classList.remove('is-visible'); }, 2400);
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast-message';
+      toast.id = 'account-toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.hidden = true; }, 2700);
   }
-  function refresh() {
-    if (!document.getElementById('account-root')) return;
-    initialized = true;
-    lang = utils.getLanguage(); currency = utils.getCurrency();
-    render();
+
+  function bindActions() {
+    const host = document.getElementById('account-detail-root');
+    if (!host) return;
+    host.addEventListener('click', function (event) {
+      const cartButton = event.target.closest('[data-account-cart]');
+      const compareButton = event.target.closest('[data-account-compare]');
+      const favoriteButton = event.target.closest('[data-account-favorite]');
+      if (cartButton) {
+        const id = cartButton.getAttribute('data-account-cart');
+        const account = utils.getAccountById(id);
+        if (!account || account.status !== 'available') return showToast(t('unavailable'));
+        const existed = utils.getCart().includes(id);
+        const success = utils.addToCart(id);
+        showToast(!success ? t('contactError') : existed ? t('existsCart') : t('addedCart'));
+        if (window.HimaLayout) window.HimaLayout.refreshCounts();
+      }
+      if (favoriteButton) {
+        const id = favoriteButton.getAttribute('data-account-favorite');
+        const existed = utils.getFavorites().includes(id);
+        const success = utils.addToFavorites(id);
+        showToast(!success ? t('contactError') : existed ? t('favoriteExists') : t('favoriteAdded'));
+        if (window.HimaLayout) window.HimaLayout.refreshCounts();
+      }
+      if (compareButton) {
+        const result = utils.addToCompare(compareButton.getAttribute('data-account-compare'));
+        if (!result.ok && result.reason === 'limit') return showToast(t('compareLimit'));
+        if (!result.ok) return showToast(t('contactError'));
+        showToast(result.reason === 'exists' ? t('existsCompare') : t('compared'));
+        if (window.HimaLayout) window.HimaLayout.refreshCounts();
+      }
+    });
   }
+
   function init() {
-    if (initialized || !document.getElementById('account-root')) return;
-    initialized = true;
-    render();
+    if (!document.getElementById('account-detail-root')) return;
+    applyCopy();
+    bindActions();
+    const account = utils.getAccountById(accountId());
+    if (!account) renderNotFound();
+    else render(account);
   }
+
+  function refresh() {
+    if (!document.getElementById('account-detail-root')) return;
+    applyCopy();
+    const account = utils.getAccountById(accountId());
+    if (!account) renderNotFound();
+    else render(account);
+  }
+
   window.HimaAccount = Object.freeze({ init: init, refresh: refresh });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
