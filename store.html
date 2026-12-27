@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" data-page-title-ar="المتجر | شيخ العرب ستور" data-page-title-en="Store | Sheikh El3arab Store" content="المتجر | شيخ العرب ستور">
   <meta property="og:description" data-page-description-ar="ابحث في حسابات شيخ العرب ستور حسب السعر واللفل والميثك والمختبر والمجموعات والحالة." data-page-description-en="Search Sheikh El3arab Store accounts by price, level, Mythic count, lab count, collection, and status." content="ابحث في حسابات شيخ العرب ستور حسب السعر واللفل والميثك والمختبر والمجموعات والحالة.">
-  <meta property="og:image" content="assets/logo-hero.jpg">
+  <meta property="og:image" content="assets/logo-social.jpg">
   <meta property="og:image:alt" content="SHEIKH EL3ARAB STORE">
   <title data-page-title-ar="المتجر | شيخ العرب ستور" data-page-title-en="Store | Sheikh El3arab Store">المتجر | شيخ العرب ستور</title>
   <link rel="icon" type="image/png" href="assets/logo-emblem.png">
@@ -39,10 +39,30 @@
 
     <section class="section store-main-section">
       <div class="container">
+        <section class="store-category-panel" aria-labelledby="store-category-title">
+          <div class="store-category-heading">
+            <div><span class="section-kicker" data-i18n="storeCategoriesEyebrow">تصفح أسرع</span><h2 id="store-category-title" data-i18n="storeCategoriesTitle">اختار فئة الحساب</h2><p data-i18n="storeCategoriesHint">التصنيف بيتحدد تلقائيًا حسب السعر بالجنيه المصري.</p></div>
+          </div>
+          <nav class="store-category-grid" aria-label="Account categories">
+            <a class="store-category-card" href="store.html" data-store-quick-category="">
+              <span class="store-category-icon"><i data-lucide="layout-grid" aria-hidden="true"></i></span><span class="store-category-copy"><strong data-i18n="categoryAll">كل الحسابات</strong><small data-i18n="categoryAllRange">اعرض كل الحسابات بدون تصفية</small></span><span class="store-category-count"><b data-store-category-count="all">5</b><small data-i18n="accountCount">حسابات</small></span>
+            </a>
+            <a class="store-category-card store-category-economy" href="store.html?category=economy" data-store-quick-category="economy">
+              <span class="store-category-icon"><i data-lucide="wallet" aria-hidden="true"></i></span><span class="store-category-copy"><strong data-i18n="economy">اقتصادي</strong><small data-i18n="economyRange">أقل من 20,000 جنيه</small></span><span class="store-category-count"><b data-store-category-count="economy">2</b><small data-i18n="accountCount">حسابات</small></span>
+            </a>
+            <a class="store-category-card store-category-advanced" href="store.html?category=advanced" data-store-quick-category="advanced">
+              <span class="store-category-icon"><i data-lucide="layers-3" aria-hidden="true"></i></span><span class="store-category-copy"><strong data-i18n="advanced">متقدم</strong><small data-i18n="advancedRange">من 20,000 إلى 65,000 جنيه</small></span><span class="store-category-count"><b data-store-category-count="advanced">2</b><small data-i18n="accountCount">حسابات</small></span>
+            </a>
+            <a class="store-category-card store-category-legendary" href="store.html?category=legendary" data-store-quick-category="legendary">
+              <span class="store-category-icon"><i data-lucide="crown" aria-hidden="true"></i></span><span class="store-category-copy"><strong data-i18n="legendary">أسطوري</strong><small data-i18n="legendaryRange">أكثر من 65,000 جنيه</small></span><span class="store-category-count"><b data-store-category-count="legendary">1</b><small data-i18n="accountCount">حسابات</small></span>
+            </a>
+          </nav>
+        </section>
+
         <div class="store-toolbar">
           <label class="store-search-box"><i data-lucide="search" aria-hidden="true"></i><span class="visually-hidden">Search accounts</span><input id="store-search" type="search" autocomplete="off" data-store-placeholder="search" placeholder="ابحث بالكود أو العنوان أو الوصف..."><button type="button" class="search-clear" id="search-clear" aria-label="مسح البحث" hidden><span aria-hidden="true">×</span></button></label>
           <button type="button" class="button button-royal filter-open-button" id="filter-open-button" aria-controls="store-filter-panel" aria-expanded="false"><i data-lucide="sliders-horizontal"></i><span data-store-copy="filters">الفلاتر</span><b id="filter-count">0</b></button>
-          <label class="store-sort"><span data-store-copy="sort">ترتيب حسب</span><select id="store-sort"><option value="newest" data-store-option="newest">الأحدث</option><option value="price-asc" data-store-option="priceAsc">السعر: من الأقل للأعلى</option><option value="price-desc" data-store-option="priceDesc">السعر: من الأعلى للأقل</option><option value="mythic-desc" data-store-option="mythicDesc">الميثك: الأعلى أولًا</option><option value="level-desc" data-store-option="levelDesc">اللفل: الأعلى أولًا</option></select></label>
+          <label class="store-sort"><span data-store-copy="sort">ترتيب حسب</span><select id="store-sort"><option value="newest" data-store-option="newest">الأحدث</option><option value="price-asc" data-store-option="priceAsc">السعر: من الأقل للأعلى</option><option value="price-desc" data-store-option="priceDesc">السعر: من الأعلى للأقل</option><option value="mythic-desc" data-store-option="mythicDesc">الميثك: الأعلى أولًا</option><option value="level-desc" data-store-option="levelDesc">اللفل: الأعلى أولًا</option><option value="lab-desc" data-store-option="labDesc">المختبر: الأعلى أولًا</option><option value="collection-desc" data-store-option="collectionDesc">المجموعات: الأعلى أولًا</option></select></label>
         </div>
 
         <div class="store-workspace">

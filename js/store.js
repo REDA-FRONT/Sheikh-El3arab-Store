@@ -8,7 +8,7 @@
   const copy = {
     ar: {
       eyebrow: 'استكشف الحسابات', title: 'متجر الحسابات', intro: 'ابحث بالكود أو العنوان أو الوصف، واجمع الفلاتر للوصول للنتيجة التي تريدها.',
-      search: 'ابحث بالكود أو العنوان أو الوصف...', filters: 'الفلاتر', sort: 'ترتيب حسب', newest: 'الأحدث', priceAsc: 'السعر: من الأقل للأعلى', priceDesc: 'السعر: من الأعلى للأقل', mythicDesc: 'الميثك: الأعلى أولًا', levelDesc: 'اللفل: الأعلى أولًا',
+      search: 'ابحث بالكود أو العنوان أو الوصف...', filters: 'الفلاتر', sort: 'ترتيب حسب', newest: 'الأحدث', priceAsc: 'السعر: من الأقل للأعلى', priceDesc: 'السعر: من الأعلى للأقل', mythicDesc: 'الميثك: الأعلى أولًا', levelDesc: 'اللفل: الأعلى أولًا', labDesc: 'المختبر: الأعلى أولًا', collectionDesc: 'المجموعات: الأعلى أولًا',
       price: 'السعر', from: 'من', to: 'إلى', category: 'الفئة', allCategories: 'كل الفئات', economy: 'اقتصادي', advanced: 'متقدم', legendary: 'أسطوري', minLevel: 'أقل لفل', minMythic: 'أقل عدد ميثك', minLab: 'أقل مختبر', minCollection: 'أقل مجموعات', status: 'الحالة', allStatuses: 'كل الحالات', available: 'متاح', reserved: 'محجوز', sold: 'مباع',
       results: 'نتيجة', resultCount: 'عدد النتائج', clearAll: 'مسح الكل', reset: 'إعادة ضبط', apply: 'عرض النتائج', noResults: 'مفيش نتايج', noResultsText: 'جرّب تعديل البحث أو إزالة بعض الفلاتر.', details: 'التفاصيل', favorite: 'إضافة للمفضلة', favorited: 'في المفضلة', compare: 'إضافة للمقارنة', compareDone: 'أضيف للمقارنة', addCart: 'أضف للسلة', cartAdded: 'تمت إضافة الحساب للسلة.', cartExists: 'الحساب موجود بالفعل في السلة.', cartUnavailable: 'هذا الحساب غير متاح للإضافة للسلة.', addedFavorite: 'تمت الإضافة للمفضلة.', removedFavorite: 'تمت الإزالة من المفضلة.', compareExists: 'الحساب موجود بالفعل في المقارنة.', compareLimit: 'المقارنة تستوعب 3 حسابات فقط.', error: 'تعذر حفظ التغيير على هذا الجهاز.',
       rangeHint: 'النطاق المتاح في البيانات:', recentTitle: 'شوهدت مؤخرًا', recentView: 'عرض التفاصيل', closeFilters: 'إغلاق الفلاتر', activeFilters: 'فلاتر مفعلة',
@@ -16,7 +16,7 @@
     },
     en: {
       eyebrow: 'Explore accounts', title: 'Account store', intro: 'Search by code, title or description, and combine filters to find matching accounts.',
-      search: 'Search by code, title or description...', filters: 'Filters', sort: 'Sort by', newest: 'Newest', priceAsc: 'Price: low to high', priceDesc: 'Price: high to low', mythicDesc: 'Mythics: highest first', levelDesc: 'Level: highest first',
+      search: 'Search by code, title or description...', filters: 'Filters', sort: 'Sort by', newest: 'Newest', priceAsc: 'Price: low to high', priceDesc: 'Price: high to low', mythicDesc: 'Mythics: highest first', levelDesc: 'Level: highest first', labDesc: 'Lab: highest first', collectionDesc: 'Collections: highest first',
       price: 'Price', from: 'From', to: 'To', category: 'Category', allCategories: 'All categories', economy: 'Economy', advanced: 'Advanced', legendary: 'Legendary', minLevel: 'Minimum level', minMythic: 'Minimum Mythics', minLab: 'Minimum lab', minCollection: 'Minimum collection', status: 'Status', allStatuses: 'All statuses', available: 'Available', reserved: 'Reserved', sold: 'Sold',
       results: 'results', resultCount: 'Results', clearAll: 'Clear all', reset: 'Reset', apply: 'Show results', noResults: 'No results', noResultsText: 'Try changing the search or removing some filters.', details: 'Details', favorite: 'Add to favorites', favorited: 'In favorites', compare: 'Add to compare', compareDone: 'Added to comparison', addCart: 'Add to cart', cartAdded: 'Account added to cart.', cartExists: 'Account is already in the cart.', cartUnavailable: 'This account is not available to add to the cart.', addedFavorite: 'Added to favorites.', removedFavorite: 'Removed from favorites.', compareExists: 'This account is already in comparison.', compareLimit: 'You can compare up to 3 accounts.', error: 'Could not save this change on this device.',
       rangeHint: 'Data range:', recentTitle: 'Recently viewed', recentView: 'View details', closeFilters: 'Close filters', activeFilters: 'Active filters',
@@ -180,6 +180,8 @@
       else if (sort === 'price-desc') result = compareNullable(getCurrentPrice(a), getCurrentPrice(b), true);
       else if (sort === 'mythic-desc') result = compareNullable(a.mythicCount, b.mythicCount, true);
       else if (sort === 'level-desc') result = compareNullable(a.level, b.level, true);
+      else if (sort === 'lab-desc') result = compareNullable(a.labCount, b.labCount, true);
+      else if (sort === 'collection-desc') result = compareNullable(a.collection, b.collection, true);
       else result = compareNullable(a.order, b.order, false);
       if (result !== 0) return result;
       return (valid(a.order) ? Number(a.order) : Number.MAX_SAFE_INTEGER) - (valid(b.order) ? Number(b.order) : Number.MAX_SAFE_INTEGER);
@@ -267,10 +269,34 @@
     const next = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
     window.history.replaceState({}, '', next);
   }
+
+  function renderQuickCategories() {
+    const counts = { all: 0, economy: 0, advanced: 0, legendary: 0 };
+    const accounts = allAccounts();
+    counts.all = accounts.length;
+    accounts.forEach(function (account) {
+      const category = utils.getCategory(account);
+      if (category && Object.prototype.hasOwnProperty.call(counts, category)) counts[category] += 1;
+    });
+    document.querySelectorAll('[data-store-category-count]').forEach(function (node) {
+      const key = node.getAttribute('data-store-category-count');
+      if (Object.prototype.hasOwnProperty.call(counts, key)) node.textContent = String(counts[key]);
+    });
+    const selected = value('filter-category');
+    document.querySelectorAll('[data-store-quick-category]').forEach(function (link) {
+      const key = link.getAttribute('data-store-quick-category') || '';
+      const active = key === selected;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
   function render() {
     const host = document.getElementById('store-grid');
     if (!host) return;
     const results = getResults();
+    renderQuickCategories();
     const empty = document.getElementById('store-empty');
     const count = document.getElementById('store-result-count');
     const label = document.getElementById('store-result-label');
