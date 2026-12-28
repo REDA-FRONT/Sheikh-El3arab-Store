@@ -1,53 +1,40 @@
-(function () {
-  'use strict';
-  const utils = window.HimaUtils;
-  let observer = null;
-  function lang() { return utils.getLanguage(); }
-  function esc(v) { return utils.escapeHTML(v); }
-  function t(key) { return window.HimaI18n.t(key, lang()); }
-  function reveal(scope) {
-    const elements = (scope || document).querySelectorAll('.reveal:not(.is-visible)');
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) { elements.forEach(el => el.classList.add('is-visible')); return; }
-    if (!observer) observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), {threshold:.08});
-    elements.forEach(el => observer.observe(el));
-  }
-  function renderAccounts() {
-    const host = document.getElementById('home-accounts');
-    if (!host) return;
-    const accounts = utils.getAccounts().slice().sort((a,b) => Number(a.order || 9999)-Number(b.order || 9999));
-    host.innerHTML = accounts.length ? accounts.map(utils.createAccountCard).join('') : '<p class="empty-note">لا توجد حسابات معروضة حاليًا.</p>';
-    if (window.HimaLayout) window.HimaLayout.icons(host);
-    reveal(host);
-  }
-  function renderCounts() {
-    const counts = {all:0,economy:0,advanced:0,legendary:0};
-    utils.getAccounts().forEach(account => { counts.all++; const category=utils.getCategory(account); if (counts[category] !== undefined) counts[category]++; });
-    Object.keys(counts).forEach(key => document.querySelectorAll('[data-category-count="'+key+'"]').forEach(node => { node.textContent = counts[key] + (lang()==='ar' ? ' حساب' : ' accounts'); }));
-    Object.keys(counts).forEach(key => document.querySelectorAll('[data-store-category-count="'+key+'"]').forEach(node => { node.textContent = String(counts[key]); }));
-  }
-  function recommendation(event) {
-    const input=document.getElementById('recommend-budget'), priorityInput=document.getElementById('recommend-priority'), host=document.getElementById('recommendation-result');
-    if (!input || !priorityInput || !host) return;
-    const budget=Number(input.value), currency=utils.getCurrency(), priority=priorityInput.value;
-    if (!input.value.trim() || !Number.isFinite(budget) || budget<=0) { host.hidden=false; host.innerHTML='<p class="finder-feedback">'+esc(lang()==='ar'?'اكتب ميزانية صحيحة أكبر من صفر.':'Enter a valid budget greater than zero.')+'</p>'; input.focus(); return; }
-    const candidates=utils.getAccounts().filter(account=>account.status==='available' && utils.getAccountPrice(account,currency)!==null && utils.getAccountPrice(account,currency)<=budget);
-    candidates.sort((a,b)=>{const av=utils.validNumber(a[priority])?Number(a[priority]):-1;const bv=utils.validNumber(b[priority])?Number(b[priority]):-1;return bv-av || (utils.getAccountPrice(a,currency)-utils.getAccountPrice(b,currency));});
-    if (!candidates.length) { host.hidden=false; host.innerHTML='<p class="finder-feedback">'+esc(lang()==='ar'?'مفيش حساب متاح داخل الميزانية دي حاليًا.':'No available account currently matches this budget.')+'</p>'; return; }
-    const account=candidates[0], title=account.title && (account.title[lang()]||account.title.ar||account.title.en)||account.id;
-    const reason=priority==='labCount'?'المختبر الأعلى ضمن ميزانيتك':priority==='level'?'أعلى لفل ضمن ميزانيتك':priority==='collection'?'أكبر مجموعات ضمن ميزانيتك':'أعلى عدد ميثك ضمن ميزانيتك';
-    host.hidden=false;
-    host.innerHTML='<div class="finder-result-card"><span class="finder-result-kicker">'+esc(lang()==='ar'?'الترشيح الأنسب':'Your best match')+'</span><span class="account-code">'+esc(account.id)+'</span><h3>'+esc(title)+'</h3><p>'+esc(lang()==='ar'?reason:'Best match for your selected priority and budget.')+'</p><strong>'+esc(utils.formatPrice(account,currency,lang()))+'</strong><a class="button button-primary button-small" href="account.html?id='+encodeURIComponent(account.id)+'">'+esc(lang()==='ar'?'عرض التفاصيل':'View details')+'</a></div>';
-    if(window.HimaLayout) window.HimaLayout.icons(host);
-  }
-  function bind() {
-    const host=document.getElementById('home-accounts');
-    if(host && !host.dataset.favoriteBound){ host.dataset.favoriteBound='true'; host.addEventListener('click',event=>{ const button=event.target.closest('[data-card-favorite]'); if(!button)return; const id=button.getAttribute('data-card-favorite'); const existed=utils.getFavorites().includes(id); const ok=utils.addToFavorites(id); const msg=!ok?(lang()==='ar'?'تعذر حفظ المفضلة.':'Could not save favorite.'):(existed?(lang()==='ar'?'الحساب محفوظ بالفعل.':'Already saved.'):(lang()==='ar'?'تمت الإضافة للمفضلة.':'Added to favorites.')); toast(msg); if(window.HimaLayout)window.HimaLayout.refreshCounts(); }); }
-    const form=document.getElementById('recommend-form'); if(form && !form.dataset.bound){form.dataset.bound='true';form.addEventListener('submit',event=>{event.preventDefault();recommendation(event);});}
-  }
-  function toast(message){let node=document.getElementById('home-toast');if(!node){node=document.createElement('div');node.id='home-toast';node.className='toast-message';node.setAttribute('role','status');document.body.appendChild(node);}node.textContent=message;node.hidden=false;clearTimeout(node._timer);node._timer=setTimeout(()=>node.hidden=true,2200);}
-  function refresh(){renderAccounts();renderCounts();const label=document.getElementById('recommend-budget-currency');if(label)label.textContent=utils.getCurrency();reveal(document);}
-  function init(){bind();refresh();}
-  window.HimaHome=Object.freeze({init,refresh,observe:reveal});
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+(function(){
+const {t,esc,icon,get,set}=U,{card}=Cards;
+function render(){
+document.getElementById("app").innerHTML=`
+<section class="hero"><div class="wrap"><img class="banner" src="assets/logo-hero.jpg" width="640" height="640" alt="${t("name")}" onerror="this.outerHTML='<p class=fallback>'+this.alt+'</p>'">
+<div><h1>${t("heroT")}</h1><p class="slogan">${t("slogan")}</p><p>${t("heroP")}</p><p class="row"><a class="btn gold shimmer" href="store.html">${t("browse")}</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.WHATSAPP}">${t("contact")}</a></p></div></div></section>
+<section class="wrap" id="cats"><h2>${t("cats")}</h2><div class="grid">${[["eco","coins"],["adv","swords"],["leg","crown"]].map(([k,i])=>`<a class="cat ${k}" href="store.html?tier=${k}">${icon(i)}<h3>${t(k)}</h3><p>${t(k+"R")}</p><p>${t("count")}: <b>${ACCOUNTS.filter(a=>U.tier(a)===k).length}</b></p></a>`).join("")}</div></section>
+<section class="wrap" id="latest"><h2>${t("latest")}</h2><div class="grid">${[...ACCOUNTS].sort((a,b)=>b.order-a.order).map(card).join("")}</div></section>`;
+extras();Cards.reveal(".card,.cat,.step,.faq")}
+document.addEventListener("rerender",render);Layout.all();
+
+var q="",rb=null,rp="mythicCount";
+function extras(){
+const L=U.lang(),$=s=>document.querySelector(s),hero=$(".hero");
+hero.insertAdjacentHTML("afterbegin",`<div class="dust" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:-${(i*7)%11}s"></i>`).join("")}</div>`);
+const feats=ACCOUNTS.flatMap(a=>a.description[L].split(L==="ar"?"، ":", ").slice(0,2)).map(x=>`<span><bdi>${esc(x)}</bdi></span>`).join("");
+hero.insertAdjacentHTML("afterend",`<div class="marquee" dir="ltr"><div><p>${feats}</p><p aria-hidden="true">${feats}</p></div></div>
+<section class="wrap" id="search"><h2><label for="q">${t("search")}</label></h2><input id="q" type="search" placeholder="${t("searchP")}" value="${esc(q)}"><p id="none" role="status" hidden>${t("none")}</p></section>`);
+const find=()=>{q=$("#q").value;const n=U.norm(q);let shown=0;
+document.querySelectorAll("#latest [data-card]").forEach(c=>{const a=ACCOUNTS.find(x=>x.id===c.dataset.card),hit=U.norm([a.id,a.title.ar,a.title.en,a.description.ar,a.description.en].join(" ")).includes(n);c.hidden=!hit;if(hit){shown++;if(n)c.classList.remove("blur")}});
+$("#none").hidden=shown>0};
+$("#q").oninput=find;$("#q").onkeydown=e=>{if(e.key==="Enter")location.href="store.html?q="+encodeURIComponent(q)};
+const C=U.cur();if(rb&&rb.c!==C)rb={c:C,v:Math.round(C==="USD"?rb.v/CONFIG.USD_RATE:rb.v*CONFIG.USD_RATE)};
+const msg=t("msg");
+$("#app").insertAdjacentHTML("beforeend",`<section class="wrap" id="rec"><h2>${t("rec")}</h2><form id="rf" class="row" novalidate>
+<label>${t("budget")} (${C==="USD"?"$":t("egp")})<input id="rb" type="number" min="1" inputmode="numeric" value="${rb?rb.v:""}"></label>
+<label>${t("prio")}<select id="rp">${[["mythicCount","myth"],["labCount","lab"],["level","level"]].map(([v,k])=>`<option value="${v}" ${v===rp?"selected":""}>${t(k)}</option>`).join("")}</select></label>
+<button class="gold">${t("go")}</button></form><div id="ro" class="grid" aria-live="polite"></div></section>
+<section class="wrap" id="how"><h2>${t("how")}</h2><ol class="grid">${[1,2,3,4].map(i=>`<li class="step"><b>${i}</b><h3>${t("s"+i)}</h3><p>${t("s"+i+"p")}</p></li>`).join("")}</ol></section>
+<section class="wrap" id="sell"><h2>${t("sell")}</h2><p>${t("sellP")}</p><pre>${esc(msg)}</pre><p class="row"><a class="btn gold" id="stg" target="_blank" rel="noopener" href="https://t.me/${CONFIG.TELEGRAM}">${t("tg")}</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}">${t("contact")}</a><a class="btn" href="sell.html">${t("sellForm")}</a></p></section>
+<section class="wrap" id="faq"><h2>${t("faq")}</h2>${[1,2,3,4].map(i=>`<details class="faq"><summary>${t("q"+i)}</summary><p>${t("a"+i)}</p></details>`).join("")}</section>`);
+$("#stg").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg).then(()=>U.toast(t("copied"))).catch(()=>{})};
+const recommend=()=>{const out=$("#ro");if(!rb||!(rb.v>0)){out.innerHTML=`<p>${t("bad")}</p>`;return}
+const price=a=>C==="USD"?U.usd(a):U.egp(a),fit=ACCOUNTS.filter(a=>a.status==="available"&&price(a)<=rb.v&&a[rp]!=null).sort((a,b)=>b[rp]-a[rp]||price(a)-price(b));
+if(!fit.length){const min=Math.min(...ACCOUNTS.map(price));out.innerHTML=`<p>${t("noFit")}: <b>${U.fmt(min)} ${C==="USD"?"$":t("egp")}</b></p>`;return}
+const k={mythicCount:"myth",labCount:"lab",level:"level"}[rp];
+out.innerHTML=`<p>${t("why").replace("{k}",t(k)).replace("{v}",fit[0][rp]).replace("{n}",fit.length)}</p>`+card(fit[0]);U.icons()};
+$("#rf").onsubmit=e=>{e.preventDefault();rb={c:C,v:Number($("#rb").value)};rp=$("#rp").value;recommend()};
+if(rb)recommend();find()}
 })();
